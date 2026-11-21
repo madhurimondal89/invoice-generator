@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { useEffect } from "react";
-import { BookOpen, FileText, QrCode, Layers, ArrowRight, ShieldCheck, CheckCircle2, Sparkles, Clock } from "lucide-react";
+import { BookOpen, FileText, QrCode, Layers, Briefcase, ArrowRight, ShieldCheck, CheckCircle2, Sparkles, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 const guides = [
@@ -37,6 +37,17 @@ const guides = [
     toolLink: "/proforma-invoice/new",
     toolName: "Make Proforma Invoice",
   },
+  {
+    slug: "/guides/freelance-invoice-guide",
+    title: "The Complete Freelance Invoicing Guide: Terms, Templates & Tips",
+    desc: "Essential billing handbook for Indian and global freelancers. Learn payment terms (Net 15 vs upfront), GST registration limits, international 0% LUT billing, and zero-fee UPI QR payments.",
+    readTime: "7 min read",
+    category: "Freelance Finance",
+    badgeColor: "bg-purple-100 text-purple-700",
+    icon: Briefcase,
+    toolLink: "/invoice/new",
+    toolName: "Make Freelance Invoice",
+  },
 ];
 
 export default function GuidesHub() {
@@ -50,10 +61,6 @@ export default function GuidesHub() {
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Hero Section */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100/80 text-blue-800 text-xs font-semibold border border-blue-200">
-            <BookOpen className="w-4 h-4 text-blue-600" />
-            <span>Invoice Genius Knowledge Base</span>
-          </div>
           <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
             Invoicing Guides, GST Rules &amp; Best Practices
           </h1>
@@ -63,11 +70,11 @@ export default function GuidesHub() {
         </div>
 
         {/* Guides Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {guides.map((guide, idx) => (
             <article
               key={idx}
-              className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm hover:shadow-xl hover:border-blue-400/80 transition-all duration-300 flex flex-col justify-between"
+              className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm hover:shadow-xl hover:border-blue-400/80 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">

@@ -1,27 +1,25 @@
-import { useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { FileCheck, ShieldAlert, CheckCircle, Scale, AlertTriangle } from "lucide-react";
 import { Link } from "wouter";
 
 export default function TermsOfService() {
-  useEffect(() => {
-    document.title = "Terms of Service | InvoiceGenius - Modern Billing & Invoicing";
-    window.scrollTo(0, 0);
-  }, []);
+  useSEO({
+    title: "Terms of Service | Invoice Genius",
+    description: "Read the terms of service and acceptable use conditions for using Invoice Genius billing and invoice generators.",
+    canonical: "https://invoicegenius.in/terms",
+  });
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200/80 p-8 sm:p-12">
         {/* Header */}
         <div className="border-b border-slate-200 pb-8 mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-semibold mb-4 border border-slate-200">
-            <Scale className="w-4 h-4 text-blue-600" />
-            <span>Legal Agreement & User Responsibilities</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Terms of Service
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
+            <Scale className="w-8 h-8 text-blue-600 shrink-0" />
+            <span>Terms of Service</span>
           </h1>
           <p className="mt-2 text-sm text-slate-500">
-            Last Updated: October 8, 2026 • Effective Date: January 1, 2026
+            Last Updated: November 22, 2026 • Effective Date: January 1, 2026
           </p>
           <p className="mt-4 text-base text-slate-600 leading-relaxed">
             Welcome to <strong>InvoiceGenius</strong> ("we", "us", or "our"), accessible at{" "}

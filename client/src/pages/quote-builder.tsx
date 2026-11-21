@@ -8,8 +8,15 @@ import InvoiceForm from "@/components/invoice/invoice-form";
 import InvoicePreview from "@/components/invoice/invoice-preview";
 import { useToast } from "@/hooks/use-toast";
 import BuilderSeoFooter from "@/components/invoice/builder-seo-footer";
+import { useSEO } from "@/hooks/useSEO";
 
 export default function QuoteBuilder() {
+  useSEO({
+    title: "Free Price Quote & Estimate Maker | Invoice Genius",
+    description: "Generate clean price quotations and project cost estimates with itemized services, tax rates, validity periods, and PDF download.",
+    canonical: "https://invoicegenius.in/quote/new",
+  });
+
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [quoteData, setQuoteData] = useState<any>({

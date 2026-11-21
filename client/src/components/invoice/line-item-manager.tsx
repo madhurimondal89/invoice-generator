@@ -100,22 +100,22 @@ export default function LineItemManager({
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-gray-200 bg-slate-50/80">
-                <th className="py-3 px-4 font-bold text-gray-700 text-xs uppercase tracking-wider">
+                <th className="py-3 px-4 font-semibold text-gray-700 text-xs">
                   Item Description
                 </th>
-                <th className="py-3 px-3 font-bold text-gray-700 text-xs uppercase tracking-wider text-center w-24">
+                <th className="py-3 px-3 font-semibold text-gray-700 text-xs text-center w-24">
                   Qty
                 </th>
-                <th className="py-3 px-3 font-bold text-gray-700 text-xs uppercase tracking-wider text-right w-32">
+                <th className="py-3 px-3 font-semibold text-gray-700 text-xs text-right w-32">
                   Rate
                 </th>
-                <th className="py-3 px-3 font-bold text-gray-700 text-xs uppercase tracking-wider text-center w-24">
+                <th className="py-3 px-3 font-semibold text-gray-700 text-xs text-center w-24">
                   Tax %
                 </th>
-                <th className="py-3 px-3 font-bold text-gray-700 text-xs uppercase tracking-wider text-right w-28">
+                <th className="py-3 px-3 font-semibold text-gray-700 text-xs text-right w-28">
                   Tax
                 </th>
-                <th className="py-3 px-4 font-bold text-gray-700 text-xs uppercase tracking-wider text-right w-32">
+                <th className="py-3 px-4 font-semibold text-gray-700 text-xs text-right w-32">
                   Amount
                 </th>
                 <th className="py-3 px-3 text-center w-12"></th>
@@ -193,7 +193,7 @@ export default function LineItemManager({
         {lineItems.map((item, index) => (
           <div key={index} className="bg-white border border-gray-200 rounded-xl p-4 space-y-3 shadow-2xs">
             <div className="flex justify-between items-center">
-              <span className="text-xs font-bold text-gray-700 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-gray-700">
                 Item #{index + 1}
               </span>
               <Button

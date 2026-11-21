@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useSEO } from "@/hooks/useSEO";
 import {
   FileText,
   Palette,
@@ -166,6 +167,12 @@ const documentTypes = [
 export default function Landing() {
   const [, setLocation] = useLocation();
 
+  useSEO({
+    title: "Invoice Genius - Free GST Invoice & Receipt Generator",
+    description: "Create 100% free GST invoices, quotes, receipts, and purchase orders in seconds. Includes instant UPI QR codes, multi-currency support, and vector PDF export.",
+    canonical: "https://invoicegenius.in/",
+  });
+
   return (
     <div className="flex flex-col min-h-screen bg-white selection:bg-blue-500 selection:text-white">
       {/* 21st.dev Style Ultra-Modern Hero Section */}
@@ -202,7 +209,7 @@ export default function Landing() {
             className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white max-w-4xl mx-auto leading-[1.1] sm:leading-[1.1]"
           >
             Free Online Invoice &amp; GST Generator with{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
+            <span className="text-blue-400">
               UPI QR Payments &amp; Instant PDF
             </span>
           </motion.h1>
@@ -227,7 +234,7 @@ export default function Landing() {
             <Button
               asChild
               size="lg"
-              className="relative group overflow-hidden w-full sm:w-auto bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-base px-9 py-6 rounded-2xl shadow-xl shadow-blue-500/25 transition-all duration-300 hover:scale-105 gap-2 border border-blue-400/30"
+              className="relative group overflow-hidden w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white font-bold text-base px-9 py-6 rounded-2xl shadow-xl shadow-blue-500/25 transition-[box-shadow,transform] duration-300 hover:scale-105 gap-2 border border-blue-400/30"
             >
               <Link href="/invoice/new">
                 <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none" />
@@ -240,7 +247,7 @@ export default function Landing() {
             <Button
               asChild
               size="lg"
-              className="w-full sm:w-auto bg-white/10 hover:bg-white text-white hover:text-blue-700 border-2 border-white/40 hover:border-white text-base font-bold px-8 py-6 rounded-2xl backdrop-blur-md shadow-md hover:shadow-xl transition-all duration-300 hover:scale-105"
+              className="w-full sm:w-auto bg-white/10 hover:bg-white text-white hover:text-blue-700 border-2 border-white/40 hover:border-white text-base font-bold px-8 py-6 rounded-2xl backdrop-blur-md shadow-md hover:shadow-xl transition-colors duration-300"
             >
               <Link href="/templates">
                 Explore Curated Templates
@@ -313,7 +320,7 @@ export default function Landing() {
               {/* Mockup Line Items Preview */}
               <div className="py-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div className="sm:col-span-2 space-y-3">
-                  <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Line Items</div>
+                  <div className="text-xs font-semibold text-slate-400">Line Items</div>
                   <div className="space-y-2 text-xs">
                     <div className="flex justify-between items-center p-2.5 rounded-xl bg-white/5 border border-white/5">
                       <span className="text-slate-200 font-medium">Full-Stack Web Application Architecture</span>
@@ -326,7 +333,7 @@ export default function Landing() {
                   </div>
                   <div className="pt-2 flex justify-between items-center text-sm font-bold text-white">
                     <span>Total Amount (Incl. 18% GST):</span>
-                    <span className="text-lg bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">₹53,100.00</span>
+                    <span className="text-lg font-bold text-emerald-400">₹53,100.00</span>
                   </div>
                 </div>
 
@@ -564,12 +571,9 @@ export default function Landing() {
       <section className="py-20 bg-slate-50 border-t border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/70 text-blue-700 text-xs font-semibold mb-3">
-              <HelpCircle className="h-3.5 w-3.5" />
-              Frequently Asked Questions
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
-              Everything You Need to Know About Invoice Genius
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 flex items-center justify-center gap-2">
+              <HelpCircle className="h-6 w-6 text-blue-600 shrink-0" />
+              <span>Frequently Asked Questions</span>
             </h2>
             <p className="text-gray-600 text-sm mt-2">
               Clear, transparent answers designed for clients, business owners, and automated search systems.
@@ -636,10 +640,8 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Call to Action Banner (21st.dev Gradient Card with Ambient Glow) */}
-      <section className="py-24 bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.15),transparent_70%)] pointer-events-none"></div>
-
+      {/* Call to Action Banner */}
+      <section className="py-24 bg-slate-900 text-white relative overflow-hidden border-t border-slate-800">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -650,17 +652,16 @@ export default function Landing() {
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
               Ready to Generate Your First Invoice?
             </h2>
-            <p className="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto mt-4 font-normal">
+            <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mt-4 font-normal">
               Join thousands of freelancers, agencies, and small businesses who bill clients faster with Invoice Genius.
             </p>
             <div className="pt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button
                 onClick={() => setLocation("/invoice/new")}
                 size="lg"
-                className="relative group overflow-hidden bg-white text-blue-700 hover:bg-slate-100 font-extrabold px-9 py-6 rounded-2xl shadow-2xl hover:scale-105 transition-all text-base gap-2"
+                className="bg-blue-600 text-white hover:bg-blue-500 font-extrabold px-9 py-6 rounded-2xl shadow-xl transition-colors text-base gap-2 cursor-pointer"
               >
-                <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-blue-100/50 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none" />
-                <Sparkles className="h-5 w-5 text-blue-600" /> Start Generating for Free
+                <Sparkles className="h-5 w-5 text-white" /> Start Generating for Free
               </Button>
             </div>
           </motion.div>

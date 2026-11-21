@@ -8,11 +8,14 @@ Allow: /invoice/new
 Allow: /tax-invoice/new
 Allow: /proforma-invoice/new
 Allow: /quote/new
+Allow: /estimate/new
 Allow: /receipt/new
 Allow: /sales-receipt/new
 Allow: /cash-receipt/new
 Allow: /purchase-order/new
 Allow: /credit-note/new
+Allow: /credit-memo/new
+Allow: /delivery-note/new
 Allow: /about
 Allow: /contact
 Allow: /privacy
@@ -27,36 +30,66 @@ Disallow: /api/invoices/
 Disallow: /invoices
 
 # Generative Engine Optimization (GEO) & Answer Engine Optimization (AEO)
-# Permitted AI Search and Knowledge Crawlers:
+# Permitted AI Search and Knowledge Crawlers (with protected private dashboard routes):
 
 User-agent: GPTBot
 Allow: /
+Disallow: /api/auth/
+Disallow: /api/invoices/
+Disallow: /invoices
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/auth/
+Disallow: /api/invoices/
+Disallow: /invoices
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/auth/
+Disallow: /api/invoices/
+Disallow: /invoices
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/auth/
+Disallow: /api/invoices/
+Disallow: /invoices
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /api/auth/
+Disallow: /api/invoices/
+Disallow: /invoices
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api/auth/
+Disallow: /api/invoices/
+Disallow: /invoices
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/auth/
+Disallow: /api/invoices/
+Disallow: /invoices
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/auth/
+Disallow: /api/invoices/
+Disallow: /invoices
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /api/auth/
+Disallow: /api/invoices/
+Disallow: /invoices
 
 User-agent: Bytespider
 Allow: /
+Disallow: /api/auth/
+Disallow: /api/invoices/
+Disallow: /invoices
 
 Sitemap: https://invoicegenius.in/sitemap.xml

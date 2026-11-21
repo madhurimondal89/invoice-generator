@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -40,6 +41,12 @@ const statusOptions = [
 ];
 
 export default function Invoices() {
+  useSEO({
+    title: "My Invoices & Documents Dashboard | Invoice Genius",
+    description: "Manage, preview, and export your saved invoices, quotations, receipts, and purchase orders.",
+    canonical: "https://invoicegenius.in/invoices",
+  });
+
   const { isAuthenticated } = useAuth();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
@@ -259,7 +266,7 @@ export default function Invoices() {
                         <Badge className={getPaymentStatusColor(invoice.paymentStatus)}>
                           {invoice.paymentStatus || "pending"}
                         </Badge>
-                        <Badge variant="outline" className="text-[10px] text-slate-500 bg-slate-50 border-slate-200 uppercase">
+                        <Badge variant="outline" className="text-xs text-slate-500 bg-slate-50 border-slate-200 capitalize">
                           {invoice.documentType ? invoice.documentType.replace('_', ' ') : 'Invoice'}
                         </Badge>
                         {invoice.isLocalOnly || String(invoice.id).startsWith('local_') ? (

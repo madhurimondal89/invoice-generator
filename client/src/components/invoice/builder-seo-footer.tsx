@@ -150,12 +150,9 @@ export default function BuilderSeoFooter({ documentType }: BuilderSeoFooterProps
     <div className="mt-16 pt-12 border-t border-slate-200 no-print space-y-8 max-w-4xl mx-auto px-4">
       {/* Overview Card */}
       <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8 space-y-3">
-        <div className="flex items-center gap-2 text-blue-700 font-bold text-sm">
-          <BookOpen className="w-4 h-4" />
-          <span>Knowledge &amp; Compliance Notes</span>
-        </div>
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-          {content.title}
+        <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+          <BookOpen className="w-5 h-5 text-blue-600 shrink-0" />
+          <span>{content.title}</span>
         </h2>
         <p className="text-sm text-slate-600 leading-relaxed">
           {content.description}
@@ -165,10 +162,10 @@ export default function BuilderSeoFooter({ documentType }: BuilderSeoFooterProps
           <div className="pt-2">
             <Link
               href={content.guideLink.href}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 underline"
             >
               <span>{content.guideLink.title}</span>
-              <span>&rarr;</span>
+              <FileText className="w-3.5 h-3.5" />
             </Link>
           </div>
         )}

@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { 
   Mail, 
   MessageSquare, 
@@ -27,10 +28,11 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  useEffect(() => {
-    document.title = "Contact Support & Help Desk | InvoiceGenius";
-    window.scrollTo(0, 0);
-  }, []);
+  useSEO({
+    title: "Contact & Support | Invoice Genius",
+    description: "Get in touch with the Invoice Genius team for customer support, feature requests, feedback, or business inquiries.",
+    canonical: "https://invoicegenius.in/contact",
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,12 +82,9 @@ export default function Contact() {
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Header */}
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold border border-blue-200">
-            <Mail className="w-3.5 h-3.5" />
-            <span>Dedicated Support & Inquiry Desk</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            How Can We Help You?
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-center justify-center gap-2">
+            <Mail className="w-8 h-8 text-blue-600 shrink-0" />
+            <span>How Can We Help You?</span>
           </h1>
           <p className="text-slate-600 text-sm">
             Have a question about InvoiceGenius, template customization, or partnership opportunities? Send us a message and our team will get back to you within 24 hours.
@@ -103,7 +102,7 @@ export default function Contact() {
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-slate-500 uppercase">Support Email</p>
+                  <p className="text-xs font-semibold text-slate-500">Support Email</p>
                   <a href="mailto:madhurimondal89@gmail.com" className="text-sm font-semibold text-blue-600 hover:underline break-all">
                     madhurimondal89@gmail.com
                   </a>

@@ -1,13 +1,14 @@
 import { Link } from "wouter";
-import { useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { Layers, ArrowRight, CheckCircle2, ShieldCheck, HelpCircle, FileText, Calendar, Clock } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export default function GstInvoiceGuide() {
-  useEffect(() => {
-    document.title = "Indian GST Invoice Rules, Formats & HSN Guide | Invoice Genius";
-    window.scrollTo(0, 0);
-  }, []);
+  useSEO({
+    title: "Indian GST Invoice Rules, Formats & HSN Guide | Invoice Genius",
+    description: "Complete guide to Indian GST invoice formats, mandatory GSTIN fields, HSN/SAC codes, CGST, SGST, IGST tax calculation rules, and free generator.",
+    canonical: "https://invoicegenius.in/guides/gst-invoice-format",
+  });
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -23,10 +24,6 @@ export default function GstInvoiceGuide() {
 
         {/* Article Header */}
         <header className="space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold">
-            <Layers className="w-3.5 h-3.5" />
-            <span>Indian GST Compliance Guide (2026 Updated)</span>
-          </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             Indian GST Invoice Rules, Formats &amp; HSN Codes Explained
           </h1>

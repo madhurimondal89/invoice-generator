@@ -38,7 +38,7 @@ export default function DocumentDetails({ form, labels, documentType }: Document
                 {/* Dates in comfortable 2-column layout */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                        <Label htmlFor="issueDate" className="text-xs font-medium uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
+                        <Label htmlFor="issueDate" className="text-xs font-semibold text-gray-700 flex items-center gap-1.5">
                             <Calendar className="h-3.5 w-3.5 text-gray-400" />
                             {labels.date} <span className="text-red-500">*</span>
                         </Label>
@@ -56,7 +56,7 @@ export default function DocumentDetails({ form, labels, documentType }: Document
                     </div>
 
                     <div className="space-y-2">
-                        <Label htmlFor="dueDate" className="text-xs font-medium uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
+                        <Label htmlFor="dueDate" className="text-xs font-semibold text-gray-700 flex items-center gap-1.5">
                             <Calendar className="h-3.5 w-3.5 text-gray-400" />
                             {labels.due} <span className="text-red-500">*</span>
                         </Label>
@@ -77,7 +77,7 @@ export default function DocumentDetails({ form, labels, documentType }: Document
                 {/* Specialized Fields based on Document Type */}
                 {(documentType === 'credit_note' || documentType === 'credit_memo') && (
                     <div className="pt-4 border-t border-dashed space-y-4">
-                        <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-500">Reference Information</h4>
+                        <h4 className="text-xs font-semibold text-gray-700">Reference Information</h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <EnhancedInput
                                 id="originalInvoice"
@@ -98,7 +98,7 @@ export default function DocumentDetails({ form, labels, documentType }: Document
 
                 {documentType === 'purchase_order' && (
                     <div className="pt-4 border-t border-dashed space-y-4">
-                        <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-500">Order Specifics</h4>
+                        <h4 className="text-xs font-semibold text-gray-700">Order Specifics</h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <EnhancedInput
                                 id="deliveryDate"
@@ -120,7 +120,7 @@ export default function DocumentDetails({ form, labels, documentType }: Document
                 {(documentType === 'receipt' || documentType === 'sales_receipt' || documentType === 'cash_receipt') && (
                     <div className="pt-4 border-t border-dashed space-y-4">
                         <div className="flex items-center justify-between">
-                            <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
+                            <h4 className="text-xs font-semibold text-emerald-700 flex items-center gap-1.5">
                                 <CheckCircle2 className="w-3.5 h-3.5" /> Payment Received Particulars
                             </h4>
                             <span className="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">

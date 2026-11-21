@@ -1,12 +1,13 @@
 import { Link } from "wouter";
-import { useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { FileText, ArrowRight, CheckCircle2, ShieldCheck, Scale, Calendar, Clock } from "lucide-react";
 
 export default function ProformaVsTaxInvoiceGuide() {
-  useEffect(() => {
-    document.title = "Proforma Invoice vs Tax Invoice vs Quotation: Differences | Invoice Genius";
-    window.scrollTo(0, 0);
-  }, []);
+  useSEO({
+    title: "Proforma Invoice vs Tax Invoice vs Quotation: Differences | Invoice Genius",
+    description: "Comprehensive comparison matrix between Proforma Invoices, Tax Invoices, and Quotations. Learn when to issue each document legally.",
+    canonical: "https://invoicegenius.in/guides/proforma-vs-tax-invoice",
+  });
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -22,10 +23,6 @@ export default function ProformaVsTaxInvoiceGuide() {
 
         {/* Article Header */}
         <header className="space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
-            <Scale className="w-3.5 h-3.5" />
-            <span>Commercial Accounting Guide</span>
-          </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             Proforma Invoice vs. Tax Invoice vs. Quotation: Key Differences Explained
           </h1>

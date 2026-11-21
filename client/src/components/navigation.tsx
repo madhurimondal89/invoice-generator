@@ -39,12 +39,12 @@ export default function Navigation() {
               href="/"
               className="flex items-center space-x-2 hover:opacity-90 transition-opacity"
             >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+              <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
                 <FileText className="h-5 w-5" />
               </div>
               <div className="flex items-baseline gap-1">
                 <span className="text-xl font-black tracking-tight text-gray-900">Invoice</span>
-                <span className="text-xl font-black tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Genius</span>
+                <span className="text-xl font-black tracking-tight text-blue-600">Genius</span>
               </div>
             </Link>
 
@@ -80,7 +80,7 @@ export default function Navigation() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-xs text-blue-700 bg-blue-50/70 hover:bg-blue-100/80 font-semibold flex items-center gap-1.5 ml-1 px-2.5 py-1.5 rounded-lg border border-blue-200/50 shadow-2xs transition-all"
+                    className="text-xs text-blue-700 bg-blue-50/70 hover:bg-blue-100/80 font-semibold flex items-center gap-1.5 ml-1 px-2.5 py-1.5 rounded-lg border border-blue-200/50 shadow-2xs transition-colors"
                   >
                     <Globe className="h-3.5 w-3.5 text-blue-600" />
                     <span>Web Tools</span>
@@ -88,7 +88,7 @@ export default function Navigation() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-72 p-2 rounded-2xl shadow-2xl border border-gray-100 bg-white/95 backdrop-blur-md z-50">
-                  <div className="px-3 py-1.5 text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center justify-between">
+                  <div className="px-3 py-1.5 text-xs font-semibold text-gray-500 flex items-center justify-between">
                     <span>Our Web Tools Network</span>
                     <span className="text-[10px] bg-blue-50 text-blue-600 font-semibold px-1.5 py-0.5 rounded-full">Free Suite</span>
                   </div>
@@ -98,10 +98,10 @@ export default function Navigation() {
                       href="https://health-hub.calculatorfree.in/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-rose-50/80 group transition-all"
+                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-rose-50/80 group transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <div className="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                           <Activity className="h-4 w-4" />
                         </div>
                         <div>
@@ -120,10 +120,10 @@ export default function Navigation() {
                       href="https://financialhub.calculatorfree.in/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-emerald-50/80 group transition-all"
+                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-emerald-50/80 group transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
                           <TrendingUp className="h-4 w-4" />
                         </div>
                         <div>
@@ -142,10 +142,10 @@ export default function Navigation() {
                       href="https://engineering.calculatorfree.in/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-blue-50/80 group transition-all"
+                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-blue-50/80 group transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <div className="w-8 h-8 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
                           <Cpu className="h-4 w-4" />
                         </div>
                         <div>
@@ -180,7 +180,7 @@ export default function Navigation() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-72 p-2 rounded-2xl shadow-2xl border border-gray-100 bg-white/95 backdrop-blur-md z-50">
-                  <div className="px-3 py-1.5 text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center justify-between">
+                  <div className="px-3 py-1.5 text-xs font-semibold text-gray-500 flex items-center justify-between">
                     <span>Our Web Tools Network</span>
                     <span className="text-[10px] bg-blue-50 text-blue-600 font-semibold px-1.5 py-0.5 rounded-full">Free Suite</span>
                   </div>
@@ -190,7 +190,7 @@ export default function Navigation() {
                       href="https://health-hub.calculatorfree.in/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-rose-50/80 group transition-all"
+                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-rose-50/80 group transition-colors"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
@@ -212,7 +212,7 @@ export default function Navigation() {
                       href="https://financialhub.calculatorfree.in/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-emerald-50/80 group transition-all"
+                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-emerald-50/80 group transition-colors"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
@@ -234,7 +234,7 @@ export default function Navigation() {
                       href="https://engineering.calculatorfree.in/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-blue-50/80 group transition-all"
+                      className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-blue-50/80 group transition-colors"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
@@ -288,7 +288,7 @@ export default function Navigation() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56 p-2 rounded-xl shadow-xl border border-gray-100">
-                <div className="px-2 py-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider">Invoices & Tax</div>
+                <div className="px-2 py-1 text-xs font-semibold text-gray-500">Invoices &amp; Tax</div>
                 <DropdownMenuItem asChild>
                   <Link href="/invoice/new" className="flex items-center w-full cursor-pointer">
                     <FileText className="mr-2 h-4 w-4 text-blue-600" />
@@ -308,7 +308,7 @@ export default function Navigation() {
                   </Link>
                 </DropdownMenuItem>
 
-                <div className="px-2 py-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider mt-2">Quotes & Receipts</div>
+                <div className="px-2 py-1 text-xs font-semibold text-gray-500 mt-2">Quotes &amp; Receipts</div>
                 <DropdownMenuItem asChild>
                   <Link href="/quote/new" className="flex items-center w-full cursor-pointer">
                     <Sparkles className="mr-2 h-4 w-4 text-emerald-600" />
@@ -322,7 +322,7 @@ export default function Navigation() {
                   </Link>
                 </DropdownMenuItem>
 
-                <div className="px-2 py-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider mt-2">Orders & Credits</div>
+                <div className="px-2 py-1 text-xs font-semibold text-gray-500 mt-2">Orders &amp; Credits</div>
                 <DropdownMenuItem asChild>
                   <Link href="/purchase-order/new" className="flex items-center w-full cursor-pointer">
                     <FileText className="mr-2 h-4 w-4 text-purple-600" />

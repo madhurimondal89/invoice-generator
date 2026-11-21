@@ -8,8 +8,15 @@ import InvoiceForm from "@/components/invoice/invoice-form";
 import InvoicePreview from "@/components/invoice/invoice-preview";
 import { useToast } from "@/hooks/use-toast";
 import BuilderSeoFooter from "@/components/invoice/builder-seo-footer";
+import { useSEO } from "@/hooks/useSEO";
 
 export default function PurchaseOrderBuilder() {
+  useSEO({
+    title: "Free Purchase Order Generator Online | Invoice Genius",
+    description: "Draft official procurement purchase orders with vendor contacts, shipping terms, delivery schedules, and payment terms.",
+    canonical: "https://invoicegenius.in/purchase-order/new",
+  });
+
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [purchaseOrderData, setPurchaseOrderData] = useState<any>({

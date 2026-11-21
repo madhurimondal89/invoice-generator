@@ -8,8 +8,15 @@ import InvoiceForm from "@/components/invoice/invoice-form";
 import InvoicePreview from "@/components/invoice/invoice-preview";
 import { useToast } from "@/hooks/use-toast";
 import BuilderSeoFooter from "@/components/invoice/builder-seo-footer";
+import { useSEO } from "@/hooks/useSEO";
 
 export default function CreditNoteBuilder() {
+  useSEO({
+    title: "Free Credit Note & Memo Generator | Invoice Genius",
+    description: "Issue accounting credit notes and credit memos for sales returns, invoice discounts, pricing adjustments, and corrections.",
+    canonical: "https://invoicegenius.in/credit-note/new",
+  });
+
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [creditNoteData, setCreditNoteData] = useState<any>({

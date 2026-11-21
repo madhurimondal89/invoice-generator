@@ -1,27 +1,25 @@
-import { useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { ShieldCheck, Lock, Eye, FileText, Globe, CheckCircle2, AlertCircle } from "lucide-react";
 import { Link } from "wouter";
 
 export default function PrivacyPolicy() {
-  useEffect(() => {
-    document.title = "Privacy Policy | InvoiceGenius - Modern Billing & Invoicing";
-    window.scrollTo(0, 0);
-  }, []);
+  useSEO({
+    title: "Privacy Policy | Invoice Genius",
+    description: "Review the privacy practices, data handling, GDPR, and cookie policies for Invoice Genius.",
+    canonical: "https://invoicegenius.in/privacy",
+  });
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200/80 p-8 sm:p-12">
         {/* Header */}
         <div className="border-b border-slate-200 pb-8 mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-4 border border-blue-100">
-            <ShieldCheck className="w-4 h-4" />
-            <span>GDPR, CCPA & Google AdSense Compliant</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Privacy Policy
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
+            <ShieldCheck className="w-8 h-8 text-blue-600 shrink-0" />
+            <span>Privacy Policy</span>
           </h1>
           <p className="mt-2 text-sm text-slate-500">
-            Last Updated: October 8, 2026 • Effective Date: January 1, 2026
+            Last Updated: November 22, 2026 • Effective Date: January 1, 2026
           </p>
           <p className="mt-4 text-base text-slate-600 leading-relaxed">
             At <strong>InvoiceGenius</strong> (accessible from{" "}

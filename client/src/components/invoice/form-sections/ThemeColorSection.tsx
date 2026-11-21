@@ -50,7 +50,7 @@ export default function ThemeColorSection({ form }: ThemeColorSectionProps) {
 
   return (
     <Card className="border-0 shadow-sm ring-1 ring-gray-200 overflow-hidden">
-      <CardHeader className="bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-slate-50 border-b pb-3.5">
+      <CardHeader className="bg-slate-50 border-b pb-3.5">
         <div className="flex items-center justify-between">
           <CardTitle className="text-base font-semibold text-gray-900 flex items-center gap-2">
             <Palette className="h-4 w-4 text-blue-600" />
@@ -66,7 +66,7 @@ export default function ThemeColorSection({ form }: ThemeColorSectionProps) {
         <div>
           <div className="flex items-center gap-1.5 mb-2.5">
             <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-            <span className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-gray-700">
               Quick Theme Palettes
             </span>
           </div>
@@ -81,7 +81,7 @@ export default function ThemeColorSection({ form }: ThemeColorSectionProps) {
                   type="button"
                   key={theme.name}
                   onClick={() => handleApplyPreset(theme.header, theme.footer)}
-                  className={`flex items-center gap-2 p-2 rounded-lg border text-left transition-all ${
+                  className={`flex items-center gap-2 p-2 rounded-lg border text-left transition-colors ${
                     isSelected
                       ? "border-blue-600 bg-blue-50/60 shadow-xs ring-1 ring-blue-500/20"
                       : "border-gray-200 hover:border-gray-300 hover:bg-gray-50/80 bg-white"
@@ -119,7 +119,7 @@ export default function ThemeColorSection({ form }: ThemeColorSectionProps) {
                 />
                 Header Banner Color
               </Label>
-              <span className="text-[11px] font-mono text-gray-500 uppercase">
+              <span className="text-[11px] font-mono text-gray-500">
                 {currentHeaderColor}
               </span>
             </div>
@@ -138,7 +138,7 @@ export default function ThemeColorSection({ form }: ThemeColorSectionProps) {
                 value={currentHeaderColor}
                 onChange={(e) => handleHeaderChange(e.target.value)}
                 placeholder="#2563eb"
-                className="h-9 font-mono text-xs uppercase"
+                className="h-9 font-mono text-xs"
               />
             </div>
 
@@ -171,7 +171,7 @@ export default function ThemeColorSection({ form }: ThemeColorSectionProps) {
                 />
                 Footer & Accent Color
               </Label>
-              <span className="text-[11px] font-mono text-gray-500 uppercase">
+              <span className="text-[11px] font-mono text-gray-500">
                 {currentFooterColor}
               </span>
             </div>
@@ -190,7 +190,7 @@ export default function ThemeColorSection({ form }: ThemeColorSectionProps) {
                 value={currentFooterColor}
                 onChange={(e) => handleFooterChange(e.target.value)}
                 placeholder="#60a5fa"
-                className="h-9 font-mono text-xs uppercase"
+                className="h-9 font-mono text-xs"
               />
             </div>
 

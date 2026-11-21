@@ -10,8 +10,30 @@ import InvoicePreview from "@/components/invoice/invoice-preview";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sparkles } from "lucide-react";
 import BuilderSeoFooter from "@/components/invoice/builder-seo-footer";
+import { useSEO } from "@/hooks/useSEO";
+
+const docLabels: Record<string, string> = {
+  invoice: "Standard Invoice",
+  tax_invoice: "GST Tax Invoice",
+  proforma_invoice: "Proforma Invoice",
+  receipt: "Payment Receipt",
+  sales_receipt: "Sales Receipt",
+  cash_receipt: "Cash Receipt",
+  quote: "Price Quote",
+  estimate: "Cost Estimate",
+  credit_note: "Credit Note",
+  credit_memo: "Credit Memo",
+  purchase_order: "Purchase Order",
+  delivery_note: "Delivery Note"
+};
 
 export default function InvoiceBuilder({ documentType = 'invoice', ...props }: { documentType?: string } & Record<string, any>) {
+  const currentDocLabel = docLabels[documentType] || "Invoice";
+  useSEO({
+    title: `Free ${currentDocLabel} Generator Online | Invoice Genius`,
+    description: `Create professional ${currentDocLabel.toLowerCase()} documents with custom branding, line items, and instant vector PDF download.`,
+  });
+
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const { toast } = useToast();
   const params = useParams();

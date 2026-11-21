@@ -11,7 +11,7 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center space-x-2.5 mb-4 hover:opacity-90 transition-opacity">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+              <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
                 <FileText className="h-4.5 w-4.5" />
               </div>
               <div className="flex items-baseline gap-1">
@@ -78,16 +78,16 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Review InvoiceGenius on Trustpilot"
-                className="inline-flex items-center gap-2.5 px-3 py-2 rounded-lg bg-gray-900 border border-gray-800 hover:border-[#00b67a]/60 hover:bg-gray-850 transition-all duration-200 group shadow-sm"
+                className="inline-flex items-center gap-2.5 px-3 py-2 rounded-lg bg-gray-900 border border-gray-800 hover:border-emerald-500/60 hover:bg-gray-800 transition-[border-color,background-color] duration-200 group shadow-sm"
               >
-                <div className="w-6 h-6 rounded bg-[#00b67a] flex items-center justify-center text-white text-xs font-bold shadow">
+                <div className="w-6 h-6 rounded bg-emerald-500 flex items-center justify-center text-white text-xs font-bold shadow">
                   ★
                 </div>
                 <div className="flex flex-col text-left">
-                  <span className="text-[10px] text-gray-400 uppercase tracking-wider font-medium leading-none">Review us on</span>
+                  <span className="text-xs text-gray-400 font-medium leading-none">Review us on</span>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="text-xs font-bold text-white group-hover:text-[#00b67a] transition-colors">Trustpilot</span>
-                    <span className="text-[#00b67a] text-[10px] tracking-tight font-black">★★★★★</span>
+                    <span className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">Trustpilot</span>
+                    <span className="text-emerald-400 text-xs font-black">★★★★★</span>
                   </div>
                 </div>
               </a>
@@ -96,7 +96,7 @@ export default function Footer() {
 
           {/* Document Generators */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-300 mb-4">Document Generators</h3>
+            <h3 className="text-sm font-semibold text-gray-200 mb-4">Document Generators</h3>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link 
@@ -139,7 +139,7 @@ export default function Footer() {
 
           {/* Free Web Tools (Requested by User) */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-400 mb-4 flex items-center gap-1.5">
+            <h3 className="text-sm font-semibold text-blue-400 mb-4 flex items-center gap-1.5">
               <span>Free Web Tools</span>
             </h3>
             <ul className="space-y-2.5 text-xs">
@@ -236,7 +236,7 @@ export default function Footer() {
 
           {/* Templates & Features */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-300 mb-4">Templates & Features</h3>
+            <h3 className="text-sm font-semibold text-gray-200 mb-4">Templates &amp; Features</h3>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link 
@@ -275,7 +275,7 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-300 mb-4">Company</h3>
+            <h3 className="text-sm font-semibold text-gray-200 mb-4">Company</h3>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link 
@@ -322,10 +322,10 @@ export default function Footer() {
                   href="https://www.trustpilot.com/review/invoicegenius.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-[#00b67a] transition-colors flex items-center gap-1.5 text-left group"
+                  className="text-gray-400 hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-left group"
                 >
                   <span>Review on Trustpilot</span>
-                  <span className="text-[#00b67a] text-xs font-bold">★</span>
+                  <span className="text-emerald-400 text-xs font-bold">★</span>
                 </a>
               </li>
             </ul>
@@ -334,7 +334,7 @@ export default function Footer() {
 
         <div className="border-t border-gray-800 mt-10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 gap-4">
           <p>
-            © {new Date().getFullYear()} InvoiceGenius. All rights reserved.
+            © {new Date().getFullYear()} InvoiceGenius.
           </p>
           <div className="flex items-center space-x-6">
             <Link 

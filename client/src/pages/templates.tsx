@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -107,6 +108,12 @@ const documentTypes = [
 ];
 
 export default function Templates() {
+  useSEO({
+    title: "Curated Invoice Templates Gallery | Invoice Genius",
+    description: "Browse 13+ professional invoice templates for SaaS, freelancers, agencies, consulting, healthcare, and retail. 100% customizable and free.",
+    canonical: "https://invoicegenius.in/templates",
+  });
+
   const [selectedIndustry, setSelectedIndustry] = useState("all");
   const [selectedDocumentType, setSelectedDocumentType] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
@@ -245,7 +252,7 @@ export default function Templates() {
           {/* Document Type Selector (Primary Tabs) */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+              <span className="text-xs font-semibold text-slate-500 block">
                 1. Select Document Type:
               </span>
               {selectedDocumentType !== 'all' && (
@@ -264,7 +271,7 @@ export default function Templates() {
                   <button
                     key={docType.value}
                     onClick={() => handleDocumentTypeClick(docType.value)}
-                    className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 border cursor-pointer ${
+                    className={`px-3 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 border cursor-pointer ${
                       isSelected
                         ? "bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-200"
                         : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/80"
@@ -285,7 +292,7 @@ export default function Templates() {
           {/* Industry Filter Pills (Secondary) */}
           <div className="border-t border-slate-100 pt-3 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-xs font-semibold text-slate-500 block">
                 2. Filter by Industry / Profession (Optional):
               </span>
               {selectedIndustry !== 'all' && (
@@ -305,7 +312,7 @@ export default function Templates() {
                   <button
                     key={ind.value}
                     onClick={() => handleIndustryClick(ind.value)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 border cursor-pointer ${
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 border cursor-pointer ${
                       isSelected
                         ? "bg-slate-900 text-white border-slate-900 shadow-sm"
                         : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/70"
@@ -350,7 +357,7 @@ export default function Templates() {
           {filteredTemplates.map((template: any) => {
             const td = template.templateData || {};
             return (
-              <Card key={template.id} className="group overflow-hidden rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col bg-white">
+              <Card key={template.id} className="group overflow-hidden rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-md transition-[box-shadow,border-color] duration-200 flex flex-col bg-white">
                 <CardContent className="p-0 flex-1 flex flex-col">
                   {/* Miniature Interactive Preview */}
                   <div className="relative overflow-hidden h-52 bg-slate-50 border-b border-gray-100">
@@ -373,10 +380,10 @@ export default function Templates() {
                   <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/60">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/60 capitalize">
                           {template.documentType ? template.documentType.replace(/_/g, ' ') : 'Invoice'}
                         </span>
-                        <span className="text-[10px] font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
+                        <span className="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
                           {td.industry || 'Business'}
                         </span>
                       </div>
@@ -390,15 +397,15 @@ export default function Templates() {
                     </div>
 
                     <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
-                      <span className="text-[11px] text-emerald-600 font-semibold">
+                      <span className="text-xs text-emerald-600 font-semibold">
                         {td.currency === 'INR' ? '₹ INR GST Ready' : `${td.currency || 'USD'} Multi-Currency`}
                       </span>
                       <Button
                         onClick={() => handleUseTemplate(template.id, template.documentType)}
                         size="sm"
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs h-7 px-3 rounded-lg font-medium shadow-sm"
+                        className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs h-7 px-3 rounded-lg font-medium shadow-sm transition-colors"
                       >
-                        Use Template →
+                        Use Template
                       </Button>
                     </div>
                   </div>
@@ -431,20 +438,16 @@ export default function Templates() {
 
         {/* CTA Section */}
         <div className="mt-16 text-center">
-          <div className="relative overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white rounded-3xl p-8 sm:p-12 shadow-xl shadow-blue-500/15 border border-blue-500/20">
-            {/* Ambient decorative glow */}
-            <div className="absolute -top-24 -left-24 w-60 h-60 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -right-24 w-60 h-60 bg-indigo-400/20 rounded-full blur-3xl pointer-events-none" />
-
+          <div className="relative overflow-hidden bg-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-800">
             <div className="relative z-10 max-w-2xl mx-auto">
               <h2 className="text-2xl sm:text-3xl font-extrabold mb-3 tracking-tight">Ready to Create Your Invoice?</h2>
-              <p className="text-blue-100 text-sm sm:text-base mb-6 font-medium">
+              <p className="text-slate-300 text-sm sm:text-base mb-6 font-medium">
                 Choose a template above or start with a blank invoice in seconds
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Button
                   onClick={() => handleUseTemplate(1, 'invoice')}
-                  className="bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-2.5 h-11 rounded-xl shadow-lg shadow-amber-500/25 transition-all transform hover:-translate-y-0.5 cursor-pointer"
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 h-11 rounded-xl shadow-lg transition-colors cursor-pointer"
                 >
                   <FileText className="mr-2 h-4 w-4" />
                   Start with Template
@@ -457,9 +460,9 @@ export default function Templates() {
                       window.location.href = "/api/login";
                     }
                   }}
-                  className="bg-white hover:bg-slate-100 text-blue-700 font-bold px-6 py-2.5 h-11 rounded-xl shadow-md border border-white hover:border-slate-200 transition-all transform hover:-translate-y-0.5 cursor-pointer"
+                  className="bg-white hover:bg-slate-100 text-slate-900 font-bold px-6 py-2.5 h-11 rounded-xl shadow-md border border-white hover:border-slate-200 transition-colors cursor-pointer"
                 >
-                  <Plus className="mr-2 h-4 w-4 text-blue-700" />
+                  <Plus className="mr-2 h-4 w-4 text-slate-900" />
                   Start from Scratch
                 </Button>
               </div>

@@ -1,12 +1,13 @@
 import { Link } from "wouter";
-import { useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { QrCode, ArrowRight, CheckCircle2, ShieldCheck, Zap, Smartphone, DollarSign, Calendar, Clock } from "lucide-react";
 
 export default function UpiQrInvoiceGuide() {
-  useEffect(() => {
-    document.title = "How to Add Dynamic UPI QR Code to Invoices (0% Fees) | Invoice Genius";
-    window.scrollTo(0, 0);
-  }, []);
+  useSEO({
+    title: "How to Add Dynamic UPI QR Code to Invoices (0% Fees) | Invoice Genius",
+    description: "Learn how to add scannable GPay, PhonePe, and Paytm UPI QR codes directly onto your PDF invoices for instant bank settlement with zero transaction fees.",
+    canonical: "https://invoicegenius.in/guides/upi-qr-code-invoice",
+  });
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -22,10 +23,6 @@ export default function UpiQrInvoiceGuide() {
 
         {/* Article Header */}
         <header className="space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
-            <QrCode className="w-3.5 h-3.5" />
-            <span>Digital Payments &amp; Invoicing (2026 Guide)</span>
-          </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             How to Add Dynamic UPI QR Code to Invoices for Instant 0% Fee Payments
           </h1>

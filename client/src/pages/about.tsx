@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { 
   FileText, 
   Sparkles, 
@@ -19,22 +19,19 @@ import { Button } from "@/components/ui/button";
 export default function About() {
   const [, setLocation] = useLocation();
 
-  useEffect(() => {
-    document.title = "About Us | InvoiceGenius - Modern Free Business Invoicing";
-    window.scrollTo(0, 0);
-  }, []);
+  useSEO({
+    title: "About Invoice Genius - Free Billing & Invoicing Platform",
+    description: "Learn about Invoice Genius, our mission to provide free, watermark-free invoicing tools with UPI payments for freelancers and businesses.",
+    canonical: "https://invoicegenius.in/about",
+  });
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Hero Section */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100/70 text-blue-800 text-xs font-semibold border border-blue-200">
-            <Sparkles className="w-4 h-4 text-blue-600" />
-            <span>Empowering Freelancers & Businesses Worldwide</span>
-          </div>
           <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
-            About <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">InvoiceGenius</span>
+            About <span className="text-blue-600">InvoiceGenius</span>
           </h1>
           <p className="text-lg text-slate-600 leading-relaxed">
             InvoiceGenius is a modern, high-speed document generation suite engineered to simplify billing for small business owners, freelancers, digital agencies, and independent professionals worldwide.

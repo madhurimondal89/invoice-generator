@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { useSEO } from "@/hooks/useSEO";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, Plus, DollarSign, Clock, CheckCircle, File, Receipt, ShoppingCart, Layout, ArrowRight, Sparkles, Zap, Globe, Users, TrendingUp } from "lucide-react";
@@ -9,6 +10,12 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 
 export default function Home() {
+  useSEO({
+    title: "Dashboard & Document Suite | Invoice Genius",
+    description: "Manage and create professional GST invoices, quotes, receipts, and purchase orders.",
+    canonical: "https://invoicegenius.in/",
+  });
+
   const { user, isAuthenticated, isLoading } = useAuth();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
@@ -62,31 +69,19 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50 relative overflow-hidden">
-      {/* Background Gradients */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-green-400/20 to-blue-600/20 rounded-full blur-3xl"></div>
-      </div>
-
       {/* Hero Section */}
       <div className="relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
           <div className="text-center">
-
-
-            <h1 className="text-5xl md:text-7xl font-black bg-gradient-to-r from-gray-900 via-blue-900 to-purple-900 bg-clip-text text-transparent mb-6 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-black text-slate-900 mb-6 leading-tight">
               Professional Documents
               <br />
-              <span className="text-4xl md:text-6xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Made Simple</span>
+              <span className="text-4xl md:text-6xl text-blue-600">Made Simple</span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-4xl mx-auto leading-relaxed">
-              Create stunning invoices, quotes, credit notes, and purchase orders with
-              <span className="font-semibold text-blue-600"> world-class templates</span> and
-              <span className="font-semibold text-purple-600"> lightning-fast generation</span>
+            <p className="text-xl md:text-2xl text-slate-600 mb-8 max-w-4xl mx-auto leading-relaxed">
+              Create compliant invoices, quotes, credit notes, and purchase orders with curated templates and instant vector PDF export.
             </p>
-
-
 
             {/* Live Stats */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl mx-auto">
@@ -95,27 +90,26 @@ export default function Home() {
                 <div className="text-sm text-gray-600">Documents Created</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-green-600">{Array.isArray(templates) ? templates.length : 13}</div>
+                <div className="text-3xl font-bold text-emerald-600">{Array.isArray(templates) ? templates.length : 13}</div>
                 <div className="text-sm text-gray-600">Curated Templates</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-purple-600">99.9%</div>
-                <div className="text-sm text-gray-600">Uptime</div>
+                <div className="text-3xl font-bold text-slate-900">100%</div>
+                <div className="text-sm text-gray-600">Free &amp; Watermark-Free</div>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
-        {/* Document Types - Ultra Modern Cards */}
+        {/* Document Types */}
         <div className="mb-16">
-          <div className={`text-center mb-12 transition-all duration-1000 delay-300 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-6">
+          <div className={`text-center mb-12 transition-colors duration-700 delay-300 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
               Choose Your Document Type
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Professional templates designed for modern businesses. Each document type is carefully crafted
-              for maximum impact and seamless workflow integration.
+              Professional templates designed for modern businesses. Each document type is carefully crafted for streamlined billing workflows.
             </p>
           </div>
 
@@ -503,14 +497,14 @@ export default function Home() {
                 </div>
               ) : (
                 <div className="text-center py-12">
-                  <div className="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-3xl flex items-center justify-center mx-auto mb-6">
-                    <FileText className="h-12 w-12 text-blue-600" />
+                  <div className="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-blue-100">
+                    <FileText className="h-10 w-10 text-blue-600" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">No documents yet</h3>
                   <p className="text-gray-600 mb-6">Create your first professional document to get started</p>
                   <Button
                     onClick={() => setLocation("/invoice/new")}
-                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl shadow-lg transition-colors cursor-pointer"
                   >
                     <Plus className="mr-2 h-5 w-5" />
                     Create Your First Document
@@ -529,7 +523,7 @@ export default function Home() {
               <div className="grid grid-cols-1 gap-4">
                 <Button
                   onClick={() => setLocation("/invoice/new")}
-                  className="flex items-center justify-start p-4 h-auto"
+                  className="flex items-center justify-start p-4 h-auto cursor-pointer"
                   variant="outline"
                 >
                   <Plus className="mr-3 h-6 w-6" />
@@ -541,7 +535,7 @@ export default function Home() {
 
                 <Button
                   onClick={() => setLocation("/templates")}
-                  className="flex items-center justify-start p-4 h-auto"
+                  className="flex items-center justify-start p-4 h-auto cursor-pointer"
                   variant="outline"
                 >
                   <FileText className="mr-3 h-6 w-6" />
@@ -557,40 +551,29 @@ export default function Home() {
         </div>
 
         {/* Modern Call-to-Action Section */}
-        <div className={`text-center py-16 transition-all duration-1000 delay-1200 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 shadow-2xl relative overflow-hidden">
-            {/* Background pattern */}
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 backdrop-blur-sm"></div>
-            <div className="absolute top-0 left-0 w-full h-full opacity-50" style={{
-              backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")"
-            }}></div>
-
+        <div className={`text-center py-16 transition-colors duration-700 delay-1200 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+          <div className="bg-slate-900 text-white rounded-3xl p-12 shadow-2xl relative overflow-hidden border border-slate-800">
             <div className="relative z-10">
               <h3 className="text-4xl font-bold text-white mb-4">
                 Ready to Create Professional Documents?
               </h3>
-              <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-                Join thousands of businesses worldwide who trust Invoice Genius for their document needs
+              <p className="text-xl text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Join thousands of businesses that trust InvoiceGenius for their invoicing needs.
               </p>
-
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Button
                   onClick={() => setLocation("/invoice/new")}
-                  size="lg"
-                  className="relative group overflow-hidden bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 text-lg font-bold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-colors cursor-pointer"
                 >
-                  <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-blue-100/60 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none" />
                   <Plus className="mr-2 h-5 w-5" />
                   Start Creating Now
                 </Button>
-
                 <Button
                   onClick={() => setLocation("/templates")}
-                  size="lg"
-                  className="bg-white/15 hover:bg-white text-white hover:text-blue-700 border-2 border-white px-8 py-4 text-lg font-bold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 backdrop-blur-sm"
+                  className="bg-white/10 hover:bg-white/20 text-white font-bold px-8 py-4 rounded-xl border border-white/20 transition-colors cursor-pointer"
                 >
                   <Layout className="mr-2 h-5 w-5" />
-                  Explore Templates
+                  View Templates
                 </Button>
               </div>
             </div>
