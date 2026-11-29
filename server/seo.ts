@@ -1,3 +1,5 @@
+import { generateSubpageFallback, GUIDE_FAQS, TOOL_SPECS } from "./seoContent";
+
 export interface RouteSeoData {
   title: string;
   description: string;
@@ -174,7 +176,7 @@ const routesSeoMap: Record<
   "/privacy": {
     title: "Privacy Policy | Invoice Genius",
     description:
-      "Review the privacy practices, data handling, GDPR, and cookie policies for Invoice Genius.",
+      "Read the Invoice Genius Privacy Policy. Learn how client-side invoice generation keeps your billing, tax, and UPI data private in your browser.",
     breadcrumbs: [
       { name: "Home", url: `${BASE_URL}/` },
       { name: "Privacy Policy", url: `${BASE_URL}/privacy` },
@@ -199,7 +201,7 @@ const routesSeoMap: Record<
     ],
   },
   "/guides": {
-    title: "Invoicing Guides, GST Compliance & Financial Resources | Invoice Genius",
+    title: "Invoicing & GST Compliance Guides | Invoice Genius",
     description:
       "Practical, in-depth guides for freelancers and business owners on Indian GST rules, HSN codes, UPI QR payments, and invoicing best practices.",
     breadcrumbs: [
@@ -208,7 +210,7 @@ const routesSeoMap: Record<
     ],
   },
   "/guides/gst-invoice-format": {
-    title: "Indian GST Invoice Rules, Formats & HSN Guide | Invoice Genius",
+    title: "Indian GST Invoice Format & Rules | Invoice Genius",
     description:
       "Complete guide to Indian GST invoice formats, mandatory GSTIN fields, HSN/SAC codes, CGST, SGST, IGST tax calculation rules, and free generator.",
     breadcrumbs: [
@@ -219,7 +221,7 @@ const routesSeoMap: Record<
     isArticle: true,
   },
   "/guides/upi-qr-code-invoice": {
-    title: "How to Add Dynamic UPI QR Code to Invoices (0% Fees) | Invoice Genius",
+    title: "How to Add UPI QR Codes to Invoices | Invoice Genius",
     description:
       "Learn how to add scannable GPay, PhonePe, and Paytm UPI QR codes directly onto your PDF invoices for instant bank settlement with zero transaction fees.",
     breadcrumbs: [
@@ -230,7 +232,7 @@ const routesSeoMap: Record<
     isArticle: true,
   },
   "/guides/proforma-vs-tax-invoice": {
-    title: "Proforma Invoice vs Tax Invoice vs Quotation: Differences | Invoice Genius",
+    title: "Proforma vs Tax Invoice vs Quotation | Invoice Genius",
     description:
       "Comprehensive comparison matrix between Proforma Invoices, Tax Invoices, and Quotations. Learn when to issue each document legally.",
     breadcrumbs: [
@@ -241,7 +243,7 @@ const routesSeoMap: Record<
     isArticle: true,
   },
   "/guides/freelance-invoice-guide": {
-    title: "Freelance Invoicing Guide: Templates, Payment Terms & Tips | Invoice Genius",
+    title: "Freelance Invoicing Guide & Templates | Invoice Genius",
     description:
       "Essential invoicing guide for Indian and global freelancers. Learn how to draft payment terms, prevent late payments, and bill international clients.",
     breadcrumbs: [
@@ -301,7 +303,8 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
     "@id": `${BASE_URL}/#organization`,
     "name": "Invoice Genius",
     "url": `${BASE_URL}/`,
-    "logo": `${BASE_URL}/favicon.svg`,
+    "logo": `${BASE_URL}/og-image.png`,
+    "sameAs": ["https://github.com/madhurimondal89/invoice-generator"],
   });
 
   // 2. Breadcrumbs
@@ -331,7 +334,7 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD",
+          "priceCurrency": "INR",
           "availability": "https://schema.org/InStock",
         },
         "description": "Free online professional invoice and business document generator with instant vector PDF export, dynamic UPI QR code payments, GST calculation, and customizable industry templates.",
@@ -426,7 +429,7 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
     );
   }
 
-  // 4. Article Schema for Guides
+  // 4. Article & FAQPage Schema for Guides
   if (seo.isArticle) {
     graph.push({
       "@type": "Article",
@@ -443,15 +446,80 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
         "@type": "Organization",
         "name": "Invoice Genius",
         "url": `${BASE_URL}/`,
-        "logo": `${BASE_URL}/favicon.svg`,
+        "logo": `${BASE_URL}/og-image.png`,
       },
       "datePublished": "2026-10-01",
-      "dateModified": "2026-11-22",
+      "dateModified": "2026-11-29",
     });
+    const guideFaqs = GUIDE_FAQS[cleanPath];
+    if (guideFaqs && guideFaqs.length > 0) {
+      graph.push({
+        "@type": "FAQPage",
+        "@id": `${seo.canonical}#faq`,
+        "mainEntity": guideFaqs.map((item) => ({
+          "@type": "Question",
+          "name": item.q,
+          "acceptedAnswer": { "@type": "Answer", "text": item.a },
+        })),
+      });
+    }
   }
 
-  // 5. Special Pages
-  if (cleanPath === "/about") {
+  // 5. Tool Pages: WebApplication + FAQPage
+  const toolSpec = TOOL_SPECS[cleanPath];
+  if (toolSpec) {
+    graph.push(
+      {
+        "@type": "WebApplication",
+        "@id": `${seo.canonical}#webapp`,
+        "name": toolSpec.h1,
+        "url": seo.canonical,
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock",
+        },
+        "description": seo.description,
+        "featureList": toolSpec.fields,
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${seo.canonical}#faq`,
+        "mainEntity": toolSpec.faqs.map((item) => ({
+          "@type": "Question",
+          "name": item.q,
+          "acceptedAnswer": { "@type": "Answer", "text": item.a },
+        })),
+      },
+    );
+  }
+
+  // 6. Special Pages
+  if (cleanPath === "/templates") {
+    graph.push({
+      "@type": "CollectionPage",
+      "@id": `${BASE_URL}/templates#webpage`,
+      "url": `${BASE_URL}/templates`,
+      "name": seo.title,
+      "description": seo.description,
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "GST Tax Invoice Template", "url": `${BASE_URL}/tax-invoice/new` },
+          { "@type": "ListItem", "position": 2, "name": "Standard Freelancer Invoice Template", "url": `${BASE_URL}/invoice/new` },
+          { "@type": "ListItem", "position": 3, "name": "Price Quotation Template", "url": `${BASE_URL}/quote/new` },
+          { "@type": "ListItem", "position": 4, "name": "Proforma Invoice Template", "url": `${BASE_URL}/proforma-invoice/new` },
+          { "@type": "ListItem", "position": 5, "name": "Payment Receipt Template", "url": `${BASE_URL}/receipt/new` },
+          { "@type": "ListItem", "position": 6, "name": "Purchase Order Template", "url": `${BASE_URL}/purchase-order/new` },
+          { "@type": "ListItem", "position": 7, "name": "Delivery Note & Challan Template", "url": `${BASE_URL}/delivery-note/new` },
+          { "@type": "ListItem", "position": 8, "name": "Credit Note Template", "url": `${BASE_URL}/credit-note/new` },
+        ],
+      },
+    });
+  } else if (cleanPath === "/about") {
     graph.push({
       "@type": "AboutPage",
       "@id": `${BASE_URL}/about#webpage`,
@@ -466,6 +534,24 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
       "url": `${BASE_URL}/contact`,
       "name": seo.title,
       "description": seo.description,
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "Invoice Genius",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "support@invoicegenius.in",
+          "availableLanguage": ["English", "Hindi", "Bengali"],
+        },
+      },
+    });
+  } else if (cleanPath === "/privacy" || cleanPath === "/terms") {
+    graph.push({
+      "@type": "WebPage",
+      "@id": `${seo.canonical}#webpage`,
+      "url": seo.canonical,
+      "name": seo.title,
+      "description": seo.description,
     });
   }
 
@@ -475,47 +561,6 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
   };
 
   return `<script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n</script>`;
-}
-
-function generateSubpageFallback(seo: RouteSeoData): string {
-  const cleanHeading = seo.title.split(" | ")[0];
-  return `<header style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/favicon.svg" alt="Invoice Genius Logo" width="36" height="36" />
-          <span style="font-size: 1.25rem; font-weight: 700; color: #1e293b;">Invoice Genius</span>
-        </div>
-        <nav style="display: flex; gap: 1.25rem; flex-wrap: wrap;" aria-label="Main Navigation">
-          <a href="/templates" style="color: #475569; text-decoration: none; font-weight: 500;">Templates</a>
-          <a href="/invoice/new" style="color: #2563eb; text-decoration: none; font-weight: 600;">Create Invoice</a>
-          <a href="/tax-invoice/new" style="color: #475569; text-decoration: none; font-weight: 500;">GST Invoice</a>
-          <a href="/guides" style="color: #475569; text-decoration: none; font-weight: 500;">Guides</a>
-          <a href="/about" style="color: #475569; text-decoration: none; font-weight: 500;">About</a>
-        </nav>
-      </header>
-
-      <main style="max-width: 900px; margin: 2.5rem auto; padding: 0 1.5rem; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; line-height: 1.6;">
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 1rem; line-height: 1.25;">
-          ${cleanHeading}
-        </h1>
-        <p style="font-size: 1.1rem; color: #475569; max-width: 750px; margin-bottom: 2rem;">
-          ${seo.description}
-        </p>
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="/invoice/new" style="background: #2563eb; color: #ffffff; padding: 0.75rem 1.75rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Create Free Invoice Now</a>
-          <a href="/templates" style="border: 1px solid #cbd5e1; color: #334155; padding: 0.75rem 1.75rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500;">Explore Templates</a>
-        </div>
-      </main>
-
-      <footer style="border-top: 1px solid #e2e8f0; padding: 2rem; text-align: center; font-size: 0.9rem; color: #64748b; max-width: 1200px; margin: 2rem auto 0;">
-        <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 0.75rem; flex-wrap: wrap;">
-          <a href="/templates" style="color: #475569; text-decoration: none;">Templates</a>
-          <a href="/about" style="color: #475569; text-decoration: none;">About</a>
-          <a href="/contact" style="color: #475569; text-decoration: none;">Contact</a>
-          <a href="/privacy" style="color: #475569; text-decoration: none;">Privacy Policy</a>
-          <a href="/terms" style="color: #475569; text-decoration: none;">Terms of Service</a>
-        </div>
-        <p style="margin: 0;">&copy; 2026 Invoice Genius.</p>
-      </footer>`;
 }
 
 export function injectSeo(html: string, rawPath: string): { html: string; status: number } {
@@ -535,6 +580,14 @@ export function injectSeo(html: string, rawPath: string): { html: string; status
   updated = updated.replace(/<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:description" content="${seo.description}" />`);
   updated = updated.replace(/<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:url" content="${seo.canonical}" />`);
 
+  if (seo.isNotFound) {
+    if (/<meta\s+name="robots"\s+content=".*?"\s*\/?>/i.test(updated)) {
+      updated = updated.replace(/<meta\s+name="robots"\s+content=".*?"\s*\/?>/i, `<meta name="robots" content="noindex, follow" />`);
+    } else {
+      updated = updated.replace("</head>", `  <meta name="robots" content="noindex, follow" />\n  </head>`);
+    }
+  }
+
   // Replace any existing JSON-LD schema with route-specific schema
   const newSchema = generateRouteSchema(cleanPath, seo);
   if (/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i.test(updated)) {
@@ -543,10 +596,13 @@ export function injectSeo(html: string, rawPath: string): { html: string; status
     updated = updated.replace("</head>", `${newSchema}\n  </head>`);
   }
 
-  // If subpage, replace the pre-rendered homepage fallback inside <div id="root">
+  // Replace homepage fallback inside <div id="root"> in both dev (before <script type="module") and prod (before </body>)
   if (cleanPath !== "/" && cleanPath !== "") {
-    const subpageHtml = generateSubpageFallback(seo);
-    updated = updated.replace(/<div id="root">[\s\S]*?<\/div>\s*<script type="module"/i, `<div id="root">\n${subpageHtml}\n    </div>\n    <script type="module"`);
+    const subpageHtml = generateSubpageFallback(cleanPath, seo);
+    updated = updated.replace(
+      /<div id="root">[\s\S]*<\/div>(\s*(?=<script type="module"|<\/body>))/i,
+      `<div id="root">\n${subpageHtml}\n    </div>$1`,
+    );
   }
 
   return {

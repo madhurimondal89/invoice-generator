@@ -3,13 +3,24 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
+app.disable("x-powered-by");
 
-// Canonical redirects: www -> non-www and http -> https in production
+// Canonical redirects, security headers, and trailing-slash normalization
 app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  if (process.env.NODE_ENV === "production") {
+    res.setHeader(
+      "Strict-Transport-Security",
+      "max-age=31536000; includeSubDomains; preload",
+    );
+  }
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-ancestors 'self';",
+  );
 
   const host = req.headers.host || "";
   if (host.startsWith("www.invoicegenius.in")) {
@@ -20,6 +31,10 @@ app.use((req, res, next) => {
     req.headers["x-forwarded-proto"] === "http"
   ) {
     return res.redirect(301, `https://${host}${req.originalUrl}`);
+  }
+  if (req.path.length > 1 && req.path.endsWith("/") && !req.path.startsWith("/api")) {
+    const query = req.url.slice(req.path.length);
+    return res.redirect(301, req.path.slice(0, -1) + query);
   }
   next();
 });

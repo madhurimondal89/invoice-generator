@@ -81,9 +81,10 @@ export function serveStatic(app: Express) {
     );
   }
 
-  // Serve static assets with smart cache headers
+  // Serve static assets with smart cache headers (index: false so "/" always runs through injectSeo)
   app.use(
     express.static(distPath, {
+      index: false,
       maxAge: "1d",
       setHeaders(res, filePath) {
         // Long-term immutable caching for Vite build chunks in /assets

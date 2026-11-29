@@ -38,6 +38,12 @@ Disallow: /api/auth/
 Disallow: /api/invoices/
 Disallow: /invoices
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/auth/
+Disallow: /api/invoices/
+Disallow: /invoices
+
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/auth/
@@ -56,13 +62,13 @@ Disallow: /api/auth/
 Disallow: /api/invoices/
 Disallow: /invoices
 
-User-agent: Claude-Web
+User-agent: Claude-SearchBot
 Allow: /
 Disallow: /api/auth/
 Disallow: /api/invoices/
 Disallow: /invoices
 
-User-agent: anthropic-ai
+User-agent: Claude-User
 Allow: /
 Disallow: /api/auth/
 Disallow: /api/invoices/
