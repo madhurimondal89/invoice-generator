@@ -52,7 +52,7 @@ EXPOSE 5000
 
 # Built-in Docker healthcheck for Coolify container monitoring
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:5000/api/health || exit 1
+  CMD sh -c 'wget --no-verbose --tries=1 --spider "http://127.0.0.1:${PORT:-5000}/api/health" || exit 1'
 
 # Start the application
 CMD ["node", "dist/index.js"]
