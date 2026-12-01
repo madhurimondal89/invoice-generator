@@ -483,7 +483,19 @@ function renderGuideHtml(cleanPath: string): string | null {
           </table>
 
           <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">3. HSN Code Digit Requirements by Turnover</h2>
-          <p style="color: #475569; line-height: 1.7;">Businesses with aggregate annual turnover up to ₹5 crore must mention at least 4-digit HSN codes on B2B invoices. Businesses exceeding ₹5 crore turnover must display 6-digit HSN codes on both B2B and B2C invoices.</p>
+          <p style="color: #475569; line-height: 1.7;">Under CBIC notification guidelines, businesses with aggregate annual turnover up to ₹5 crore in the preceding financial year must mention at least 4-digit HSN codes on all B2B tax invoices (optional for B2C). Businesses exceeding ₹5 crore annual turnover must display 6-digit HSN codes on both B2B and B2C invoices.</p>
+
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">4. Common GST Invoicing Mistakes That Block Buyer ITC</h2>
+          <ul style="color: #334155; line-height: 1.75;">
+            <li><strong>Missing or Incorrect Place of Supply:</strong> Charging CGST+SGST instead of IGST on inter-state transactions causes GSTR-1 and GSTR-2B mismatches.</li>
+            <li><strong>Duplicate or Non-Sequential Numbers:</strong> Every financial year (April 1 to March 31) requires a fresh, unbroken serial sequence without gaps or duplicates.</li>
+            <li><strong>Issuing a Proforma as a Tax Invoice:</strong> Never report proforma invoices in GSTR-1; only finalized Tax Invoices create GST output liability.</li>
+            <li><strong>Omitting Reverse Charge (RCM) Indicator:</strong> Specify clearly whether tax is payable on reverse charge basis when applicable under Section 9(3) or 9(4).</li>
+          </ul>
+
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">5. Time Limit &amp; Number of Copies for GST Invoices</h2>
+          <p style="color: #475569; line-height: 1.7;">For supply of goods, issue the tax invoice before or at the time of removal/delivery of goods—prepared in triplicate (Original for Recipient, Duplicate for Transporter, Triplicate for Supplier). For supply of services, issue the invoice within 30 days from the date of supply (45 days for banking and NBFC institutions)—prepared in duplicate (Original for Recipient, Duplicate for Supplier).</p>
+
           <p style="margin-top: 1.5rem;"><a href="/tax-invoice/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Create a GST Tax Invoice Free &rarr;</a></p>
           ${renderFaqSection(GUIDE_FAQS["/guides/gst-invoice-format"])}
         </article>`;
@@ -496,20 +508,27 @@ function renderGuideHtml(cleanPath: string): string | null {
           <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Waiting weeks for manual NEFT transfers or losing 2%–3% to payment gateway commissions hurts cash flow. Embedding a dynamic NPCI-standard UPI QR code directly inside your PDF invoice lets clients scan and pay from Google Pay, PhonePe, Paytm, or BHIM in under 10 seconds with zero gateway fees.</p>
 
           <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">1. Static vs. Dynamic UPI QR Codes</h2>
-          <p style="color: #475569; line-height: 1.7;">A static QR code only holds your UPI ID, forcing the client to type the invoice amount manually. A <strong>dynamic UPI QR code</strong> embeds the exact invoice amount, payee name, and invoice number into the QR payload so mistakes are impossible and reconciliation is automatic.</p>
+          <p style="color: #475569; line-height: 1.7;">A static QR code only holds your UPI ID, forcing the client to type the invoice amount manually—leading to typos, short payments, and delayed reconciliation. A <strong>dynamic UPI QR code</strong> embeds the exact invoice amount, payee name, currency, and invoice reference into the QR payload so mistakes are impossible and bank statement matching is automatic.</p>
 
           <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">2. How NPCI UPI Deep-Link Encoding Works</h2>
           <p style="color: #475569; line-height: 1.7;">Every UPI QR code follows the standardized URI format defined by NPCI:</p>
           <pre style="background: #f1f5f9; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; font-size: 0.9rem; color: #0f172a;">upi://pay?pa=yourname@okaxis&amp;pn=BusinessName&amp;am=15000.00&amp;cu=INR&amp;tn=INV-2026-042</pre>
           <ul style="color: #334155; line-height: 1.75;">
             <li><strong>pa:</strong> Your Virtual Payment Address (UPI ID).</li>
-            <li><strong>pn:</strong> Registered Payee / Business Name.</li>
+            <li><strong>pn:</strong> Registered Payee / Business Name displayed in the client's UPI app.</li>
             <li><strong>am:</strong> Exact invoice grand total locked for payment.</li>
-            <li><strong>tn:</strong> Transaction note containing your Invoice Number.</li>
+            <li><strong>cu:</strong> Currency code (INR).</li>
+            <li><strong>tn:</strong> Transaction note containing your Invoice Number for instant reconciliation.</li>
           </ul>
 
           <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">3. Step-by-Step Setup in Invoice Genius</h2>
-          <p style="color: #475569; line-height: 1.7;">Open the <a href="/invoice/new" style="color: #2563eb;">Free Invoice Generator</a>, enter your line items, type your UPI ID in the Payment Settings panel, and download your vector PDF. Your scannable QR code updates live as totals change.</p>
+          <p style="color: #475569; line-height: 1.7;">Open the <a href="/invoice/new" style="color: #2563eb;">Free Invoice Generator</a>, enter your line items and taxes, type your UPI ID (such as <code>yourstudio@okicici</code> or <code>merchant@ybl</code>) in the Payment Settings panel, and download your vector PDF. Your scannable QR code updates live whenever line items or discounts change.</p>
+
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">4. UPI Transaction Limits &amp; Best Practices</h2>
+          <p style="color: #475569; line-height: 1.7;">Standard NPCI peer-to-merchant and peer-to-peer UPI limits allow up to ₹1,00,000 per transaction for general invoices (and higher limits up to ₹5,00,000 for verified tax, healthcare, and education categories). For B2B invoices above ₹1,00,000, keep your NEFT/RTGS/IMPS bank account details alongside the UPI QR block so enterprise finance teams can settle seamlessly.</p>
+
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">5. Why Direct UPI Beats Payment Gateway Links</h2>
+          <p style="color: #475569; line-height: 1.7;">Traditional payment gateways charge 2% plus 18% GST on every card or netbanking checkout and hold funds for T+2 days. With a direct UPI QR on your PDF invoice, ₹50,000 billed equals ₹50,000 settled in your bank account within seconds—saving thousands of rupees annually for freelancers, agencies, and local businesses.</p>
           ${renderFaqSection(GUIDE_FAQS["/guides/upi-qr-code-invoice"])}
         </article>`;
   }
@@ -518,9 +537,9 @@ function renderGuideHtml(cleanPath: string): string | null {
     return `<article>
           <p style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Document Classification Guide</p>
           <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Proforma Invoice vs. Tax Invoice vs. Quotation: Key Differences</h1>
-          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Sending a Tax Invoice too early creates unwanted GST liabilities before payment arrives, while sending a Quotation when a buyer needs import/advance paperwork slows down onboarding. Understanding the legal and accounting differences protects your cash flow.</p>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Sending a Tax Invoice too early creates unwanted GST liabilities before payment arrives, while sending a Quotation when a buyer needs import/advance paperwork slows down onboarding. Understanding the legal and accounting differences protects your cash flow and keeps your books audit-ready.</p>
 
-          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">Side-by-Side Comparison Matrix</h2>
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">1. Side-by-Side Comparison Matrix</h2>
           <table style="width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem;">
             <thead>
               <tr style="background: #f1f5f9; text-align: left;">
@@ -549,11 +568,24 @@ function renderGuideHtml(cleanPath: string): string | null {
                 <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Not valid</td>
                 <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Valid for buyer ITC claim</td>
               </tr>
+              <tr>
+                <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Numbering Series</strong></td>
+                <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Separate (e.g., QT-2026-01)</td>
+                <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Separate (e.g., PI-2026-01)</td>
+                <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Strict sequential GST series</td>
+              </tr>
             </tbody>
           </table>
 
-          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">Which Document Generator Should You Use?</h2>
-          <p style="color: #475569; line-height: 1.7;">Use our <a href="/quote/new" style="color: #2563eb;">Quote Maker</a> for initial proposals, our <a href="/proforma-invoice/new" style="color: #2563eb;">Proforma Invoice Generator</a> for advance deposits or customs clearance, and our <a href="/tax-invoice/new" style="color: #2563eb;">GST Tax Invoice Generator</a> for final billing.</p>
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">2. When to Issue Each Document in Real Workflows</h2>
+          <ul style="color: #334155; line-height: 1.75;">
+            <li><strong>Step 1 — Price Quotation:</strong> Send a <a href="/quote/new" style="color: #2563eb;">Quotation</a> when a prospect requests pricing for a project, custom order, or retainer. Include scope limits and a clear validity date (e.g., valid for 15 days).</li>
+            <li><strong>Step 2 — Proforma Invoice:</strong> Once the buyer accepts the quote and you need a 30%–50% advance deposit, bank letter of credit, or customs valuation before shipping, issue a <a href="/proforma-invoice/new" style="color: #2563eb;">Proforma Invoice</a>. Because it is not a statutory tax demand, cancelling or revising it requires no Credit Note.</li>
+            <li><strong>Step 3 — Final Tax Invoice:</strong> Upon completing the milestone or dispatching the goods, issue a sequential <a href="/tax-invoice/new" style="color: #2563eb;">GST Tax Invoice</a>. If a price adjustment or return occurs afterward, adjust it using an official <a href="/credit-note/new" style="color: #2563eb;">Credit Note</a> rather than deleting the tax invoice.</li>
+          </ul>
+
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">3. Common Audit Pitfalls to Avoid</h2>
+          <p style="color: #475569; line-height: 1.7;">Never label a Proforma Invoice as "Tax Invoice" or include it in GSTR-1 filings—doing so creates immediate tax liability even if the buyer cancels the order. Always keep distinct prefixes (<code>QT-</code>, <code>PI-</code>, <code>INV-</code>) so your accountant and GST auditor can trace every transaction cleanly from proposal to final settlement.</p>
           ${renderFaqSection(GUIDE_FAQS["/guides/proforma-vs-tax-invoice"])}
         </article>`;
   }
@@ -562,18 +594,24 @@ function renderGuideHtml(cleanPath: string): string | null {
     return `<article>
           <p style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Freelancer Billing Playbook</p>
           <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Freelance Invoicing Guide: Templates, Payment Terms &amp; Tips</h1>
-          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Clear, professional invoicing is the fastest way for independent developers, designers, writers, and consultants to get paid on time without awkward follow-ups. Here is everything Indian and global freelancers need on every invoice.</p>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Clear, professional invoicing is the fastest way for independent developers, designers, writers, marketers, and consultants to get paid on time without awkward follow-ups. Here is everything Indian and global freelancers need on every invoice.</p>
 
-          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">1. Essential Elements of a Freelance Invoice</h2>
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">1. Essential Elements of a High-Converting Freelance Invoice</h2>
           <ul style="color: #334155; line-height: 1.75;">
-            <li><strong>Clear Header &amp; Contact Details:</strong> Full name or studio name, PAN (for Indian clients), email, and address.</li>
-            <li><strong>Itemized Deliverables:</strong> Break work into concrete milestones or hourly logs rather than vague one-line descriptions.</li>
-            <li><strong>Specific Due Date:</strong> Replace vague "Due upon receipt" wording with a concrete calendar date (e.g., Net 7 or Net 15).</li>
-            <li><strong>Frictionless Payment Links:</strong> Include an instant UPI QR code for Indian clients, or SWIFT/WISE/ACH bank details for international USD/EUR transfers.</li>
+            <li><strong>Clear Header &amp; Tax Identifiers:</strong> Full legal name or studio name, PAN (for Indian corporate clients), GSTIN (if registered above ₹20 lakh turnover), email, and address.</li>
+            <li><strong>Itemized Deliverables:</strong> Break work into concrete milestones or hourly logs (e.g., "UI Design Sprint — 20 hrs @ ₹2,000/hr") rather than vague one-line descriptions.</li>
+            <li><strong>Specific Calendar Due Date:</strong> Replace vague "Due upon receipt" wording with a concrete calendar date (e.g., Net 7 or Net 15) so accounts payable teams schedule your payout immediately.</li>
+            <li><strong>Frictionless Payment Links:</strong> Include a scannable dynamic UPI QR code for Indian clients, or SWIFT / Wise / ACH / IBAN bank details for international USD, EUR, or GBP transfers.</li>
           </ul>
 
-          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">2. Handling TDS (Section 194J) &amp; International Exports</h2>
-          <p style="color: #475569; line-height: 1.7;">When billing Indian companies for professional services exceeding ₹30,000 in a financial year, clients typically deduct 10% TDS under Section 194J—always invoice the full 100% amount and reconcile TDS via Form 26AS. For international clients outside India, bill in USD/EUR/GBP and retain FIRC/e-BRC remittance proofs for zero-rated GST export compliance.</p>
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">2. Handling TDS (Section 194J) for Indian Corporate Clients</h2>
+          <p style="color: #475569; line-height: 1.7;">When billing Indian companies for technical or professional services exceeding ₹30,000 in a financial year, clients typically deduct 10% TDS under Section 194J (or 2% under Section 194C for certain contract work). Always invoice the full 100% gross amount—do not subtract TDS from your invoice subtotal. Once paid, verify the deducted TDS reflects under your PAN in Form 26AS and AIS so you can claim credit when filing your ITR.</p>
+
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">3. Billing International Clients &amp; Zero-Rated Exports</h2>
+          <p style="color: #475569; line-height: 1.7;">When invoicing clients in the US, UK, Europe, or UAE, switch your invoice currency to USD, GBP, EUR, or AED, include your SWIFT/BIC and intermediary bank details, and note "Export of Services under LUT — Zero-Rated Supply" if you are GST-registered. Retain your Foreign Inward Remittance Certificate (FIRC) or e-BRC from your bank or payment partner for compliance.</p>
+
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">4. Preventing Late Payments with Milestone Billing</h2>
+          <p style="color: #475569; line-height: 1.7;">Never wait until final delivery to send your first invoice on multi-week engagements. Use a 40% upfront deposit (via <a href="/proforma-invoice/new" style="color: #2563eb;">Proforma Invoice</a>), 30% midpoint milestone, and 30% final delivery schedule, and state a clear late-fee or pause-work clause in your invoice Terms section.</p>
 
           <p style="margin-top: 1.5rem;"><a href="/invoice/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Generate Your Freelance Invoice Free &rarr;</a></p>
           ${renderFaqSection(GUIDE_FAQS["/guides/freelance-invoice-guide"])}
@@ -594,25 +632,118 @@ export function generateSubpageFallback(cleanPath: string, seo: RouteSeoData): s
     mainHtml = guideHtml;
   } else if (cleanPath === "/guides") {
     mainHtml = `<h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin-bottom: 1rem;">Invoicing &amp; GST Compliance Guides</h1>
-        <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 2rem;">Practical, step-by-step billing handbooks for freelancers, startups, and Indian businesses covering GST formatting, UPI QR settlements, proforma invoices, and international client billing.</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
+        <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Practical, step-by-step billing handbooks built for freelancers, agencies, startups, and Indian small businesses. Learn how to issue audit-ready GST tax invoices, automate zero-fee UPI QR collections, choose between quotations and proforma invoices, and protect your freelance cash flow.</p>
+
+        <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 1.5rem; margin-bottom: 1rem;">Featured Invoicing &amp; Tax Compliance Handbooks</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem;">
           <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
-            <h2 style="margin-top: 0; font-size: 1.2rem;"><a href="/guides/gst-invoice-format" style="color: #2563eb; text-decoration: none;">Indian GST Invoice Rules &amp; HSN Guide</a></h2>
-            <p style="color: #475569; margin: 0; font-size: 0.95rem;">Complete breakdown of mandatory GSTIN fields, CGST/SGST vs IGST rules, and HSN/SAC codes.</p>
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/gst-invoice-format" style="color: #2563eb; text-decoration: none;">Indian GST Invoice Rules &amp; HSN/SAC Guide</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">Complete breakdown of Rule 46 mandatory GSTIN fields, Place of Supply state codes, intra-state CGST + SGST vs. inter-state IGST calculation rules, and 4-digit/6-digit HSN/SAC requirements by annual turnover.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/tax-invoice/new" style="color: #2563eb;">GST Tax Invoice Generator</a></p>
           </article>
           <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
-            <h2 style="margin-top: 0; font-size: 1.2rem;"><a href="/guides/upi-qr-code-invoice" style="color: #2563eb; text-decoration: none;">How to Add UPI QR Codes to Invoices</a></h2>
-            <p style="color: #475569; margin: 0; font-size: 0.95rem;">Embed dynamic NPCI UPI QR codes on PDF invoices for zero-fee instant bank settlement.</p>
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/upi-qr-code-invoice" style="color: #2563eb; text-decoration: none;">How to Add Dynamic UPI QR Codes to PDF Invoices</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">Learn how NPCI UPI deep-link QR codes lock in the exact invoice amount and invoice reference number so clients pay in seconds via Google Pay, PhonePe, Paytm, or BHIM with 0% payment gateway fees.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/invoice/new" style="color: #2563eb;">Free Invoice Generator</a></p>
           </article>
           <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
-            <h2 style="margin-top: 0; font-size: 1.2rem;"><a href="/guides/proforma-vs-tax-invoice" style="color: #2563eb; text-decoration: none;">Proforma vs Tax Invoice vs Quotation</a></h2>
-            <p style="color: #475569; margin: 0; font-size: 0.95rem;">Comparison matrix explaining when to issue quotes, proformas, and final tax invoices.</p>
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/proforma-vs-tax-invoice" style="color: #2563eb; text-decoration: none;">Proforma Invoice vs. Tax Invoice vs. Quotation</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">Understand the legal, accounting, and GST Input Tax Credit (ITC) differences between a pre-project quotation, an advance-payment proforma invoice, and a statutory tax invoice.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/proforma-invoice/new" style="color: #2563eb;">Proforma Invoice Maker</a></p>
           </article>
           <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
-            <h2 style="margin-top: 0; font-size: 1.2rem;"><a href="/guides/freelance-invoice-guide" style="color: #2563eb; text-decoration: none;">Freelance Invoicing Guide &amp; Payment Terms</a></h2>
-            <p style="color: #475569; margin: 0; font-size: 0.95rem;">Draft Net-7/15 terms, handle TDS Section 194J, and bill international clients cleanly.</p>
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/freelance-invoice-guide" style="color: #2563eb; text-decoration: none;">Freelance Invoicing Guide &amp; Payment Terms</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">Draft enforceable Net-7 and Net-15 payment terms, bill milestone deposits, handle 10% TDS under Section 194J for Indian corporate clients, and invoice international clients in USD, EUR, or GBP.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/templates" style="color: #2563eb;">Freelancer Templates</a></p>
           </article>
-        </div>`;
+        </div>
+
+        <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">Quick Reference: Which Business Document Should You Issue?</h2>
+        <p style="color: #475569; line-height: 1.7;">Using the right billing document at each stage of a transaction prevents accounting rework and keeps your GST returns accurate:</p>
+        <table style="width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; font-size: 0.95rem;">
+          <thead>
+            <tr style="background: #f1f5f9; text-align: left;">
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Business Stage</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Document to Send</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Key Purpose</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Free Tool</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Client asks for project pricing</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Quotation / Cost Estimate</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Lock scope, rates, and validity window</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><a href="/quote/new" style="color: #2563eb;">Quote Maker</a></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Ordering from a supplier</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Purchase Order (PO)</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Authorize vendor quantities &amp; agreed cost</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><a href="/purchase-order/new" style="color: #2563eb;">PO Generator</a></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Requesting advance deposit</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Proforma Invoice</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Pre-supply bill with zero GST liability</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><a href="/proforma-invoice/new" style="color: #2563eb;">Proforma Maker</a></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Dispatching physical goods</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Delivery Note / Challan</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Verify quantities &amp; capture sign-off</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><a href="/delivery-note/new" style="color: #2563eb;">Delivery Challan</a></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Completing taxable supply</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">GST Tax Invoice</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Final bill enabling buyer ITC claims</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><a href="/tax-invoice/new" style="color: #2563eb;">GST Invoice</a></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Confirming received funds</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Payment Receipt</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Official settlement proof with UTR/ID</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><a href="/receipt/new" style="color: #2563eb;">Receipt Maker</a></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Processing returns or discounts</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Credit Note / Memo</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Reverse billed amount &amp; GST liability</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><a href="/credit-note/new" style="color: #2563eb;">Credit Note</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">5 Best Practices for Faster Invoice Payments</h2>
+        <ul style="color: #334155; line-height: 1.75;">
+          <li><strong>Embed a Scannable UPI QR Code:</strong> Removing friction at payment time cuts average settlement delays from weeks to minutes for domestic Indian clients.</li>
+          <li><strong>Always Verify Buyer GSTIN Before Exporting:</strong> A single typo in a 15-digit GSTIN prevents your B2B customer from claiming Input Tax Credit and stalls payment approval.</li>
+          <li><strong>Use Specific Net Terms:</strong> State an exact calendar due date (such as Net 7 or Net 15) alongside your bank account and UPI details.</li>
+          <li><strong>Send Crisp, Watermark-Free Vector PDFs:</strong> Professional formatting builds immediate client confidence and avoids text blurriness when accounting teams print or archive your invoice.</li>
+          <li><strong>Keep Clean Sequential Numbering:</strong> Maintain distinct, unbroken serial numbers per financial year across Tax Invoices, Quotes, Proformas, and Credit Notes.</li>
+        </ul>
+
+        <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">Common Indian GST State Codes &amp; Popular SAC/HSN Codes</h2>
+        <p style="color: #475569; line-height: 1.7;">Every Indian 15-digit GSTIN starts with the 2-digit state code, which also determines Place of Supply and whether CGST+SGST or IGST applies. Frequently used state codes include <strong>07 (Delhi)</strong>, <strong>19 (West Bengal)</strong>, <strong>24 (Gujarat)</strong>, <strong>27 (Maharashtra)</strong>, <strong>29 (Karnataka)</strong>, <strong>33 (Tamil Nadu)</strong>, and <strong>36 (Telangana)</strong>. For service providers and freelancers, popular SAC codes include <strong>998314</strong> (IT design &amp; software development), <strong>998313</strong> (IT consulting &amp; support), <strong>998361</strong> (advertising &amp; digital marketing), and <strong>998399</strong> (professional &amp; creative design services).</p>
+
+        <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">Pre-Send Invoice Audit Checklist for Freelancers &amp; Agencies</h2>
+        <p style="color: #475569; line-height: 1.7;">Before clicking Send on any client invoice, confirm these six essentials: (1) unique sequential invoice number matching the current financial year, (2) accurate client legal name, billing address, and 15-digit GSTIN for B2B ITC eligibility, (3) itemized scope descriptions with unit prices, quantities, and exact tax slab rates, (4) explicit payment due date (such as Net 7 or Net 15) alongside late-payment terms, (5) scannable dynamic UPI QR code or international SWIFT/ACH banking details, and (6) clean, watermark-free A4 vector PDF formatting.</p>
+
+        ${renderFaqSection([
+          {
+            q: "Are all invoicing guides and templates on Invoice Genius free?",
+            a: "Yes. Every compliance guide, industry template, and PDF document generator on Invoice Genius is 100% free with zero subscriptions or watermarks.",
+          },
+          {
+            q: "Do these guides apply to both Indian GST businesses and international freelancers?",
+            a: "Yes. We cover Indian CGST/SGST/IGST, HSN/SAC codes, TDS Section 194J, and NPCI UPI QR billing alongside international multi-currency USD, EUR, and GBP invoicing workflows.",
+          },
+          {
+            q: "Can I create a compliant GST invoice directly after reading a guide?",
+            a: "Yes. Every guide links directly to our browser-based generators where you can add your GSTIN, HSN codes, and UPI ID and download a print-ready A4 PDF in seconds.",
+          },
+        ])}`;
   } else if (cleanPath === "/templates") {
     const templates = [
       { name: "GST Tax Invoice Template", href: "/tax-invoice/new", desc: "Built for Indian GST-registered sellers with GSTIN, HSN/SAC, and CGST/SGST/IGST columns." },
@@ -647,31 +778,39 @@ export function generateSubpageFallback(cleanPath: string, seo: RouteSeoData): s
         <p style="color: #475569; line-height: 1.7;">Documents are rendered client-side in your browser with instant vector PDF export and dynamic NPCI UPI QR code generation so your client and financial records stay under your control.</p>`;
   } else if (cleanPath === "/contact") {
     mainHtml = `<h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin-bottom: 1rem;">Contact &amp; Support</h1>
-        <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Have a question about GST templates, UPI QR codes, feature requests, or bug reports? Reach out to the Invoice Genius support team.</p>
-        <div style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.5rem; background: #f8fafc;">
-          <h2 style="margin-top: 0; font-size: 1.25rem; color: #0f172a;">Support Channels</h2>
-          <p style="color: #475569; margin-bottom: 0.5rem;"><strong>Email:</strong> support@invoicegenius.in</p>
-          <p style="color: #475569; margin-bottom: 0.5rem;"><strong>Response Time:</strong> Typically within 24–48 business hours.</p>
-          <p style="color: #475569; margin: 0;">You can also submit an inquiry directly through the interactive contact form on this page.</p>
-        </div>`;
+        <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Have a question about Indian GST invoice templates, HSN/SAC fields, dynamic UPI QR codes, custom currency formatting, feature requests, or bug reports? Reach out directly to the Invoice Genius support team.</p>
+        <div style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.5rem; background: #f8fafc; margin-bottom: 1.5rem;">
+          <h2 style="margin-top: 0; font-size: 1.25rem; color: #0f172a;">Direct Support Channels</h2>
+          <p style="color: #475569; margin-bottom: 0.5rem;"><strong>Support Email:</strong> support@invoicegenius.in</p>
+          <p style="color: #475569; margin-bottom: 0.5rem;"><strong>Typical Response Time:</strong> Within 24–48 business hours (Monday to Saturday).</p>
+          <p style="color: #475569; margin: 0;">You can also submit an inquiry directly through the interactive contact form on this page for product feedback, partnership inquiries, or account data deletion requests.</p>
+        </div>
+        <h2 style="font-size: 1.35rem; color: #0f172a;">Before You Write: Helpful Quick Links</h2>
+        <ul style="color: #334155; line-height: 1.75;">
+          <li>Looking for GST compliance rules? Read our <a href="/guides/gst-invoice-format" style="color: #2563eb;">Indian GST Invoice Rules &amp; HSN Guide</a>.</li>
+          <li>Need help setting up instant UPI payments? Check our <a href="/guides/upi-qr-code-invoice" style="color: #2563eb;">Dynamic UPI QR Invoice Guide</a>.</li>
+          <li>Want to learn how guest mode protects your data? Review our <a href="/privacy" style="color: #2563eb;">Privacy Policy</a>.</li>
+        </ul>`;
   } else if (cleanPath === "/privacy") {
     mainHtml = `<h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin-bottom: 1rem;">Privacy Policy</h1>
-        <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Your financial privacy matters. This Privacy Policy explains how Invoice Genius handles data when you create invoices, quotes, and receipts on invoicegenius.in.</p>
+        <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Your financial privacy matters. This Privacy Policy explains how Invoice Genius (https://invoicegenius.in) handles data when you create invoices, quotes, and receipts.</p>
         <h2 style="font-size: 1.35rem; color: #0f172a;">1. Client-Side Guest Mode &amp; Local Processing</h2>
-        <p style="color: #475569; line-height: 1.7;">When you use Invoice Genius without signing in, your company details, client names, line items, and UPI IDs remain in your browser's local storage and are never uploaded or sold to third parties.</p>
+        <p style="color: #475569; line-height: 1.7;">When you use Invoice Genius without signing in, your company details, client names, line items, tax rates, and UPI IDs remain in your browser's local storage and are never uploaded or sold to third parties.</p>
         <h2 style="font-size: 1.35rem; color: #0f172a;">2. Optional Account Storage &amp; Contact Inquiries</h2>
         <p style="color: #475569; line-height: 1.7;">If you choose to save documents to an authenticated dashboard or submit a support message via our contact form, we store only the necessary fields to deliver that service.</p>
         <h2 style="font-size: 1.35rem; color: #0f172a;">3. Zero Data Selling &amp; User Control</h2>
         <p style="color: #475569; line-height: 1.7;">We never sell, rent, or trade user billing data. You may clear browser storage or request deletion of stored records at any time by contacting support@invoicegenius.in.</p>`;
   } else if (cleanPath === "/terms") {
     mainHtml = `<h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin-bottom: 1rem;">Terms of Service</h1>
-        <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">By accessing and using Invoice Genius (https://invoicegenius.in), you agree to the following Terms of Service.</p>
-        <h2 style="font-size: 1.35rem; color: #0f172a;">1. Permitted Use</h2>
-        <p style="color: #475569; line-height: 1.7;">Invoice Genius provides free online templates and PDF generators for legitimate business invoicing, quotations, receipts, and accounting documentation. You may not use the platform for fraudulent billing or unlawful activity.</p>
+        <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">By accessing and using Invoice Genius (https://invoicegenius.in), you agree to the following Terms of Service governing our free online billing, quotation, receipt, and PDF generation tools.</p>
+        <h2 style="font-size: 1.35rem; color: #0f172a;">1. Permitted Use &amp; License</h2>
+        <p style="color: #475569; line-height: 1.7;">Invoice Genius provides free online templates and PDF generators for legitimate business invoicing, quotations, proforma bills, receipts, purchase orders, and accounting documentation. You may not use the platform for fraudulent billing, impersonation, or unlawful activity.</p>
         <h2 style="font-size: 1.35rem; color: #0f172a;">2. Accuracy &amp; Tax Compliance Responsibility</h2>
-        <p style="color: #475569; line-height: 1.7;">While our tools assist with GST, CGST/SGST, IGST, and multi-currency calculations, users are responsible for verifying tax rates, HSN/SAC codes, and statutory filings with a qualified accountant.</p>
-        <h2 style="font-size: 1.35rem; color: #0f172a;">3. Service Availability</h2>
-        <p style="color: #475569; line-height: 1.7;">The core billing tools are provided free of charge on an "as-is" basis without warranty of uninterrupted uptime.</p>`;
+        <p style="color: #475569; line-height: 1.7;">While our tools assist with Indian GST (CGST/SGST, IGST), HSN/SAC formatting, and multi-currency calculations, users are solely responsible for verifying tax rates, statutory thresholds, and filings with a qualified Chartered Accountant or tax advisor.</p>
+        <h2 style="font-size: 1.35rem; color: #0f172a;">3. Intellectual Property &amp; Generated PDFs</h2>
+        <p style="color: #475569; line-height: 1.7;">You retain full ownership of all business data, logos, and PDF documents you generate using Invoice Genius. Platform source code, design system, and brand assets remain the property of Invoice Genius.</p>
+        <h2 style="font-size: 1.35rem; color: #0f172a;">4. Service Availability &amp; Disclaimer</h2>
+        <p style="color: #475569; line-height: 1.7;">Core billing tools are provided free of charge on an "as-is" and "as-available" basis without warranty of uninterrupted uptime. For questions regarding these terms, contact support@invoicegenius.in.</p>`;
   } else if (TOOL_SPECS[cleanPath]) {
     const spec = TOOL_SPECS[cleanPath];
     mainHtml = `<h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin-bottom: 1rem;">${spec.h1}</h1>
