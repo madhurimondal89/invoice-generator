@@ -465,7 +465,7 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
     }
   }
 
-  // 5. Tool Pages: WebApplication + FAQPage
+  // 5. Tool Pages: WebApplication + FAQPage + HowTo
   const toolSpec = TOOL_SPECS[cleanPath];
   if (toolSpec) {
     graph.push(
@@ -492,6 +492,18 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
           "@type": "Question",
           "name": item.q,
           "acceptedAnswer": { "@type": "Answer", "text": item.a },
+        })),
+      },
+      {
+        "@type": "HowTo",
+        "@id": `${seo.canonical}#howto`,
+        "name": `How to Use the ${toolSpec.h1}`,
+        "description": toolSpec.intro,
+        "step": toolSpec.steps.map((s, idx) => ({
+          "@type": "HowToStep",
+          "position": idx + 1,
+          "name": s.name,
+          "text": s.text,
         })),
       },
     );
