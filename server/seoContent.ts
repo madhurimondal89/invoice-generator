@@ -798,6 +798,7 @@ function renderFooter(): string {
           <a href="/" style="color: #475569; text-decoration: none;">Home</a>
           <a href="/templates" style="color: #475569; text-decoration: none;">Templates</a>
           <a href="/guides" style="color: #475569; text-decoration: none;">Guides</a>
+          <a href="https://usainvoice.invoicegenius.in/" style="color: #475569; text-decoration: none;">US Invoice Generator</a>
           <a href="/about" style="color: #475569; text-decoration: none;">About</a>
           <a href="/contact" style="color: #475569; text-decoration: none;">Contact</a>
           <a href="/privacy" style="color: #475569; text-decoration: none;">Privacy Policy</a>

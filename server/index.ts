@@ -32,6 +32,9 @@ app.use((req, res, next) => {
   ) {
     return res.redirect(301, `https://${host}${req.originalUrl}`);
   }
+  if (req.path === "/invoice/us" || req.path === "/invoice/us/") {
+    return res.redirect(301, "https://usainvoice.invoicegenius.in/");
+  }
   if (req.path.length > 1 && req.path.endsWith("/") && !req.path.startsWith("/api")) {
     const query = req.url.slice(req.path.length);
     return res.redirect(301, req.path.slice(0, -1) + query);

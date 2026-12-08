@@ -134,6 +134,17 @@ export default function Footer() {
                   className="text-gray-400 hover:text-white transition-colors block text-left"
                 >Credit Notes & Memos</Link>
               </li>
+              <li>
+                <a
+                  href="https://usainvoice.invoicegenius.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition-colors flex items-center gap-1.5 text-left"
+                >
+                  <span>US Invoice Generator</span>
+                  <ExternalLink className="h-3 w-3 text-blue-400" />
+                </a>
+              </li>
             </ul>
           </div>
 
