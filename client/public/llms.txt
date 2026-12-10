@@ -26,6 +26,7 @@
 - [Indian GST Invoice Rules & Formats](https://invoicegenius.in/guides/gst-invoice-format): Mandatory GSTIN fields, HSN codes, and CGST/SGST/IGST tax calculation formulas.
 - [Dynamic UPI QR Invoicing Guide](https://invoicegenius.in/guides/upi-qr-code-invoice): How scannable UPI QR payments work on PDF invoices with zero gateway fees.
 - [Proforma Invoice vs Tax Invoice vs Quotation](https://invoicegenius.in/guides/proforma-vs-tax-invoice): Legal and financial differences comparison matrix.
+- [Hand Bill & Bill Book Printing Guide](https://invoicegenius.in/guides/hand-bill-book-guide): How to design headers and print blank A4, A5, and A6 sequential bill books for handwriting.
 
 ## Full Documentation & System Specification
 - [Complete System Knowledge Base](https://invoicegenius.in/llms-full.txt): Comprehensive feature breakdown, supported schema fields, and tax calculation guidelines.

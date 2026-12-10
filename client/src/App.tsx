@@ -25,6 +25,7 @@ const GstInvoiceGuide = lazy(() => import("@/pages/guides/gst-invoice-rules"));
 const UpiQrInvoiceGuide = lazy(() => import("@/pages/guides/upi-qr-invoice-guide"));
 const ProformaVsTaxInvoiceGuide = lazy(() => import("@/pages/guides/proforma-vs-tax-invoice"));
 const FreelanceInvoiceGuide = lazy(() => import("@/pages/guides/freelance-invoice-guide"));
+const HandBillBookGuide = lazy(() => import("@/pages/guides/hand-bill-book-guide"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 import Navigation from "@/components/navigation";
@@ -114,6 +115,7 @@ function Router() {
             <Route path="/guides/upi-qr-code-invoice" component={UpiQrInvoiceGuide} />
             <Route path="/guides/proforma-vs-tax-invoice" component={ProformaVsTaxInvoiceGuide} />
             <Route path="/guides/freelance-invoice-guide" component={FreelanceInvoiceGuide} />
+            <Route path="/guides/hand-bill-book-guide" component={HandBillBookGuide} />
 
             <Route component={NotFound} />
           </Switch>

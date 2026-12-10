@@ -48,6 +48,17 @@ const guides = [
     toolLink: "/invoice/new",
     toolName: "Make Freelance Invoice",
   },
+  {
+    slug: "/guides/hand-bill-book-guide",
+    title: "How to Design & Print Blank Hand Bills and Sequential Bill Books",
+    desc: "Complete guide for shops and small businesses: customize your header once, pick from 14 bill book templates, print A4, A5 2-Up, 3-Up, or A6 4-Up pages, and add sequential serial numbers.",
+    readTime: "5 min read",
+    category: "Retail & Print",
+    badgeColor: "bg-rose-100 text-rose-700",
+    icon: BookOpen,
+    toolLink: "/hand-bill/new",
+    toolName: "Open Hand Bill Maker",
+  },
 ];
 
 export default function GuidesHub() {
