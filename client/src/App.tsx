@@ -12,6 +12,8 @@ const InvoiceBuilder = lazy(() => import("@/pages/invoice-builder"));
 const QuoteBuilder = lazy(() => import("@/pages/quote-builder"));
 const CreditNoteBuilder = lazy(() => import("@/pages/credit-note-builder"));
 const PurchaseOrderBuilder = lazy(() => import("@/pages/purchase-order-builder"));
+const DeliveryNoteBuilder = lazy(() => import("@/pages/invoice-builder"));
+const HandBillBuilder = lazy(() => import("@/pages/hand-bill-builder"));
 const Templates = lazy(() => import("@/pages/templates"));
 const Invoices = lazy(() => import("@/pages/invoices"));
 const About = lazy(() => import("@/pages/about"));
@@ -90,6 +92,9 @@ function Router() {
 
             <Route path="/delivery-note/new" component={() => <InvoiceBuilder documentType="delivery_note" />} />
             <Route path="/delivery-note/:id" component={InvoiceBuilder} />
+
+            {/* Hand Bill / Bill Book Maker */}
+            <Route path="/hand-bill/new" component={HandBillBuilder} />
 
             {/* Templates Gallery */}
             <Route path="/templates" component={Templates} />

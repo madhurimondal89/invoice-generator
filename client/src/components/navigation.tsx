@@ -73,6 +73,12 @@ export default function Navigation() {
               >
                 Receipt
               </Link>
+              <Link
+                href="/hand-bill/new"
+                className="text-xs text-rose-700 bg-rose-50/70 hover:bg-rose-100/80 font-semibold px-2.5 py-1.5 rounded-md border border-rose-200/60 transition-colors"
+              >
+                Hand Bill
+              </Link>
 
               {/* Web Tools Dropdown (Desktop) */}
               <DropdownMenu>
