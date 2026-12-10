@@ -118,6 +118,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       { path: "/credit-note/new", priority: "0.7", changefreq: "weekly", lastmod: "2026-11-29" },
       { path: "/credit-memo/new", priority: "0.7", changefreq: "weekly", lastmod: "2026-11-29" },
       { path: "/delivery-note/new", priority: "0.8", changefreq: "weekly", lastmod: "2026-11-29" },
+      { path: "/hand-bill/new", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-10" },
       { path: "/about", priority: "0.8", changefreq: "monthly", lastmod: "2026-11-29" },
       { path: "/contact", priority: "0.8", changefreq: "monthly", lastmod: "2026-11-29" },
       { path: "/privacy", priority: "0.6", changefreq: "monthly", lastmod: "2026-11-29" },
@@ -126,7 +127,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       { path: "/guides/gst-invoice-format", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-29" },
       { path: "/guides/upi-qr-code-invoice", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-29" },
       { path: "/guides/proforma-vs-tax-invoice", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-29" },
-      { path: "/guides/freelance-invoice-guide", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-29" }
+      { path: "/guides/freelance-invoice-guide", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-29" },
+      { path: "/guides/hand-bill-book-guide", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-10" }
     ];
 
     const xml = [
