@@ -12,6 +12,12 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
   Printer,
   Download,
   RotateCcw,
@@ -23,6 +29,7 @@ import {
   LayoutTemplate,
   ChevronLeft,
   ChevronRight,
+  HelpCircle,
 } from "lucide-react";
 import {
   HAND_BILL_TEMPLATES,
@@ -34,12 +41,78 @@ import { HandBillSheet } from "@/components/hand-bill/hand-bill-sheet";
 
 const STORAGE_KEY = "invoicegenius_hand_bill_config_v1";
 
+const HAND_BILL_FAQS = [
+  {
+    question: "What is a Hand Bill or Bill Book Maker?",
+    answer:
+      "A Hand Bill or Bill Book Maker lets shopkeepers, wholesalers, and service businesses design their company header, slogan, logo, and terms on a blank invoice or cash memo template, then print or download it as a PDF so customer details, items, and totals can be filled out by hand.",
+  },
+  {
+    question: "What paper sizes smaller than A4 are supported?",
+    answer:
+      "You can print in A4 Full Page (1 per sheet), A5 Single (direct A5 paper), A5 2-Up (2 bills side-by-side on A4 Landscape), 3-Up Strip (3 narrow bills on A4 Landscape), or A6 4-Up Pocket Pad (4 small bills in a 2x2 grid on A4).",
+  },
+  {
+    question: "Can I print sequential bill numbers like a real bill book?",
+    answer:
+      "Yes. Open the Bill Book Print tab and enable Auto-Serial Numbering. Set your prefix (for example HB-), starting number, and total pages (up to 50), and each printed bill will automatically receive the next sequential number.",
+  },
+  {
+    question: "Is the Hand Bill Maker free without watermarks?",
+    answer:
+      "Yes. All 14 hand bill templates, logo upload, color customization, direct browser printing, and multi-page PDF exports are 100% free with zero watermarks and no signup required.",
+  },
+];
+
 export default function HandBillBuilder() {
   useSEO({
     title: "Hand Bill & Bill Book Maker | Free Printable Blank Invoice Pad | Invoice Genius",
     description:
-      "Design your company header, choose from 14 printable hand bill & cash memo templates, and print blank A4/A5 bill books to fill out by hand.",
+      "Design your company header, choose from 14 printable hand bill & cash memo templates, and print blank A4, A5, or A6 bill books to fill out by hand.",
+    canonical: "https://invoicegenius.in/hand-bill/new",
   });
+
+  useEffect(() => {
+    const schemaData = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          name: "Invoice Genius Hand Bill & Bill Book Maker",
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Web",
+          url: "https://invoicegenius.in/hand-bill/new",
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+          },
+          description:
+            "Free online Hand Bill and Bill Book designer with 14 printable templates, A4/A5/A6 layouts, and sequential serial numbering for handwritten billing.",
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: HAND_BILL_FAQS.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
+    };
+
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.id = "hand-bill-jsonld";
+    script.textContent = JSON.stringify(schemaData);
+    document.head.appendChild(script);
+    return () => {
+      script.remove();
+    };
+  }, []);
 
   const { toast } = useToast();
   const [config, setConfig] = useState<HandBillConfig>(() => {
@@ -704,6 +777,39 @@ export default function HandBillBuilder() {
             </div>
           </div>
         </div>
+
+        {/* SEO / AEO / GEO Knowledge & FAQ Section */}
+        <section className="mt-12 bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm no-print">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center gap-2 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-2">
+              <HelpCircle className="h-4 w-4" />
+              <span>About Printable Hand Bills &amp; Cash Memos</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
+              Design Your Own Printable Bill Book in Minutes
+            </h2>
+            <p className="text-sm text-gray-600 leading-relaxed mb-6">
+              Traditional shops, hardware stores, boutiques, and local service providers often prefer
+              handwritten paper bills for quick counter checkout. With Invoice Genius Hand Bill Maker,
+              you only customize your business header, logo, theme color, and terms once—leaving the
+              customer details, item rows, total, and signature blank for handwriting. Print single A4
+              sheets or compact A5/A6 multi-up bill books with automatic serial numbers.
+            </p>
+
+            <Accordion type="single" collapsible className="w-full border-t border-gray-100">
+              {HAND_BILL_FAQS.map((faq, idx) => (
+                <AccordionItem key={idx} value={`hb-faq-${idx}`}>
+                  <AccordionTrigger className="text-left text-sm font-semibold text-gray-900 hover:no-underline">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm text-gray-600 leading-relaxed">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -33,6 +33,12 @@ Buyer-generated commercial document issued to vendors committing to purchase goo
 ### 6. Credit Notes & Memos
 Accounting records issued to rectify overbilling, client discounts, or returned goods.
 
+### 7. Printable Hand Bills & Bill Books (`/hand-bill/new`)
+Blank-body, header-customized printable bill book pages designed for retail shops, hardware stores, boutiques, and service businesses that write customer items and amounts by hand.
+- Templates: 14 distinct print-ready designs (Crimson Wave, Royal Gold Emblem, Classic Cash Memo, Warm Cream Ledger, Corporate Blue Wave, Minimal Studio Pad, Boutique Script Receipt, Vintage Heritage Ledger, Hardware & Store Pad, Emerald Eco Bill Book, Compact Date-Box Memo, Red Accent Modern, Teal & Slate Pro, Monochrome Print-Saver).
+- Paper Sizes: A4 Full Page, A5 Single, A5 2-Up (2 per A4 sheet), 3-Up Strip (3 per A4 sheet), and A6 4-Up Pocket Pad (4 per A4 sheet).
+- Bill Book Features: Custom company logo, slogan, colors, terms, blank row count, and optional auto-incrementing serial numbers across up to 50 pages.
+
 ## Frequently Asked Questions (Answer Engine Citations)
 
 ### Q: Is Invoice Genius completely free to use?
@@ -43,3 +49,6 @@ A: Users enter their UPI ID (VPA) such as `yourname@okhdfcbank` or `business@upi
 
 ### Q: Can invoices be created without an account?
 A: Yes. Guest users can instantly generate and download unlimited PDF invoices. Creating an optional account allows users to store invoices in their dashboard for history and tracking.
+
+### Q: How do I print a blank bill book or hand bill to fill out by hand?
+A: Open the Hand Bill Maker at `https://invoicegenius.in/hand-bill/new`, pick one of the 14 templates, enter your shop or company header details, choose A4, A5 (1-up or 2-up), 3-up, or A6 4-up layout, optionally enable auto-serial numbering, and click Print or Download PDF. The customer and item rows stay blank for handwriting.
