@@ -714,6 +714,63 @@ export const TOOL_SPECS: Record<string, ToolContentSpec> = {
       },
     ],
   },
+  "/hand-bill/new": {
+    h1: "Free Hand Bill & Bill Book Maker",
+    intro:
+      "Design your company header once and print blank, ready-to-write hand bills and sequential cash memo books. Choose from 14 printable templates, customize colors and logo, and export A4, A5, or A6 multi-up sheets.",
+    fields: [
+      "Company or shop name, slogan, logo, and address",
+      "Phone, mobile, email, or website in the header",
+      "Document title (INVOICE, CASH MEMO, BILL, SALES RECEIPT)",
+      "Blank ruled table rows, Rupees/Amount in words, Terms & Signature",
+    ],
+    steps: [
+      {
+        name: "Select a Hand Bill Template",
+        text: "Pick from 14 printable designs including Crimson Wave, Royal Gold, Classic Cash Memo, Warm Cream Ledger, and Monochrome Print-Saver.",
+      },
+      {
+        name: "Customize Your Header & Branding",
+        text: "Enter your shop name, slogan, address, phone number, optional logo, theme colors, and Terms & Conditions.",
+      },
+      {
+        name: "Choose Paper Size & Serial Numbering",
+        text: "Select A4 Full Page, A5 Single, A5 2-Up, 3-Up Strip, or A6 4-Up Pocket Pad, and optionally enable sequential bill numbers.",
+      },
+      {
+        name: "Print or Download PDF",
+        text: "Print directly or download a crisp multi-page PDF to fill out customer items and amounts by hand.",
+      },
+    ],
+    example: {
+      title: "Sample Retail Shop Cash Memo Book",
+      scenario:
+        "A hardware store prints 20 sequential A5 2-Up hand bills (HB-001 to HB-020) on 10 A4 sheets for counter sales.",
+      breakdown:
+        "Template: Crimson Wave | Header: Store Name, Address, Phone | Body: Blank Customer, Sl.No., Description, Qty, Rate, Amount, Total & Rupees in Words.",
+    },
+    tips: [
+      "Use A5 2-Up or A6 4-Up to save paper when printing counter cash memo pads on standard A4 sheets.",
+      "Choose Monochrome Print-Saver if you are printing in bulk on a black-and-white laser printer.",
+      "Enable Auto-Serial Numbering to print a numbered bill book ready for stapling or binding.",
+    ],
+    audience:
+      "Retail shops, hardware stores, boutiques, pharmacies, repair shops, and local service providers.",
+    faqs: [
+      {
+        q: "What is a Hand Bill or Bill Book Maker?",
+        a: "It lets you pre-print your business header and blank ruled table so you can write customer details, items, and totals by hand.",
+      },
+      {
+        q: "What paper sizes smaller than A4 are supported?",
+        a: "A5 Single, A5 2-Up (2 per A4 sheet), 3-Up Strip (3 per A4 sheet), and A6 4-Up Pocket Pad (4 per A4 sheet).",
+      },
+      {
+        q: "Can I print sequential bill numbers?",
+        a: "Yes. Enable Auto-Serial Numbering in the Bill Book Print tab to number up to 50 pages sequentially.",
+      },
+    ],
+  },
 };
 
 export const GUIDE_FAQS: Record<string, FaqItem[]> = {
@@ -1002,6 +1059,15 @@ function renderGuideHtml(cleanPath: string): string | null {
 
           <p style="margin-top: 1.5rem;"><a href="/invoice/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Generate Your Freelance Invoice Free &rarr;</a></p>
           ${renderFaqSection(GUIDE_FAQS["/guides/freelance-invoice-guide"])}
+        </article>`;
+  }
+
+  if (cleanPath === "/guides/hand-bill-book-guide") {
+    return `<article>
+          <p style="color: #e11d48; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Retail &amp; Counter Billing Guide</p>
+          <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">How to Design &amp; Print Blank Hand Bills and Sequential Bill Books</h1>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Design your company header once and print blank hand bills (Cash Memos) in A4, A5 Single, A5 2-Up, 3-Up Strip, or A6 4-Up layouts—complete with optional sequential bill numbers—ready to fill out by hand.</p>
+          <p style="margin-top: 1.5rem;"><a href="/hand-bill/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Open Hand Bill Maker &rarr;</a></p>
         </article>`;
   }
 

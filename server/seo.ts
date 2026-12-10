@@ -155,6 +155,16 @@ const routesSeoMap: Record<
       { name: "Delivery Note", url: `${BASE_URL}/delivery-note/new` },
     ],
   },
+  "/hand-bill/new": {
+    title: "Hand Bill & Bill Book Maker | Free Printable Blank Invoice Pad | Invoice Genius",
+    description:
+      "Design your company header, choose from 14 printable hand bill & cash memo templates, and print blank A4, A5, or A6 bill books to fill out by hand.",
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "Tools", url: `${BASE_URL}/templates` },
+      { name: "Hand Bill Maker", url: `${BASE_URL}/hand-bill/new` },
+    ],
+  },
   "/about": {
     title: "About Invoice Genius - Free Billing & Invoicing Platform",
     description:
@@ -250,6 +260,17 @@ const routesSeoMap: Record<
       { name: "Home", url: `${BASE_URL}/` },
       { name: "Guides", url: `${BASE_URL}/guides` },
       { name: "Freelance Invoicing", url: `${BASE_URL}/guides/freelance-invoice-guide` },
+    ],
+    isArticle: true,
+  },
+  "/guides/hand-bill-book-guide": {
+    title: "Hand Bill & Bill Book Printing Guide: A4, A5 & A6 Cash Memo Templates | Invoice Genius",
+    description:
+      "Learn how to design, customize, and print blank hand bills and sequential bill books (A4, A5 2-Up, 3-Up, A6 4-Up) for retail shops and small businesses.",
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "Guides", url: `${BASE_URL}/guides` },
+      { name: "Hand Bill & Bill Book Guide", url: `${BASE_URL}/guides/hand-bill-book-guide` },
     ],
     isArticle: true,
   },
