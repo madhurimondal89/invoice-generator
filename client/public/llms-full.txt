@@ -1,5 +1,7 @@
 # Invoice Genius - Full System Documentation & Knowledge Base
 
+Last updated: 2026-12-14
+
 ## System Summary
 - Application Name: Invoice Genius
 - URL: https://invoicegenius.in/
@@ -52,3 +54,12 @@ A: Yes. Guest users can instantly generate and download unlimited PDF invoices. 
 
 ### Q: How do I print a blank bill book or hand bill to fill out by hand?
 A: Open the Hand Bill Maker at `https://invoicegenius.in/hand-bill/new`, pick one of the 14 templates, enter your shop or company header details, choose A4, A5 (1-up or 2-up), 3-up, or A6 4-up layout, optionally enable auto-serial numbering, and click Print or Download PDF. The customer and item rows stay blank for handwriting.
+
+## Tax & Discount Calculation Formulas
+- Line Total = `Quantity * Rate`
+- Subtotal = `Sum(Line Totals)`
+- Tax Amount = `(Subtotal * Tax Rate %) / 100` (split 50/50 into CGST + SGST for intra-state Indian GST, or full IGST for inter-state)
+- Grand Total = `Subtotal + Tax Amount + Shipping Cost - Discount`
+
+## Supported Currencies (160+ ISO 4217 Currencies)
+Includes INR (₹), USD ($), EUR (€), GBP (£), BDT (৳), AED, SAR, SGD, AUD, CAD, JPY, and 150+ additional global currencies with proper symbol and decimal formatting.

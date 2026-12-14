@@ -18,6 +18,15 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "react-vendor": ["react", "react-dom", "wouter"],
+          "pdf-vendor": ["jspdf", "html2canvas", "qrcode"],
+          "ui-vendor": ["lucide-react", "@tanstack/react-query"],
+        },
+      },
+    },
   },
   server: {
     fs: {

@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { useEffect } from "react";
+import { GuideReferences } from "@/components/guide-references";
 import { Briefcase, ArrowRight, CheckCircle2, ShieldCheck, Clock, Calendar, DollarSign, FileText, AlertCircle } from "lucide-react";
 
 export default function FreelanceInvoiceGuide() {
@@ -32,7 +33,7 @@ export default function FreelanceInvoiceGuide() {
           <div className="flex items-center gap-4 text-xs text-slate-500 pb-4 border-b border-slate-200">
             <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> 7 min read</span>
             <span>•</span>
-            <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> Updated for 2026</span>
+            <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> By <Link href="/about" className="text-blue-600 hover:underline font-medium">Invoice Genius Editorial Team</Link> · Updated 14 Dec 2026</span>
           </div>
         </header>
 
@@ -164,6 +165,26 @@ export default function FreelanceInvoiceGuide() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </section>
+
+          <GuideReferences
+            citations={[
+              {
+                label: "TDS Section 194J — Fees for Professional or Technical Services",
+                url: "https://www.incometax.gov.in/",
+                source: "Income Tax Department, Government of India",
+              },
+              {
+                label: "Export of Services under LUT (Zero-Rated Supply)",
+                url: "https://www.gst.gov.in/",
+                source: "Goods and Services Tax Network (GSTN)",
+              },
+            ]}
+            relatedGuides={[
+              { title: "Indian GST Invoice Rules & Format Guide", href: "/guides/gst-invoice-format" },
+              { title: "How to Add Dynamic UPI QR Codes to Invoices", href: "/guides/upi-qr-code-invoice" },
+              { title: "Proforma Invoice vs Tax Invoice vs Quotation", href: "/guides/proforma-vs-tax-invoice" },
+            ]}
+          />
         </article>
       </div>
     </div>

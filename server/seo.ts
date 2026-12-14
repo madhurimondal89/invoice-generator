@@ -156,7 +156,7 @@ const routesSeoMap: Record<
     ],
   },
   "/hand-bill/new": {
-    title: "Hand Bill & Bill Book Maker | Free Printable Blank Invoice Pad | Invoice Genius",
+    title: "Hand Bill & Bill Book Maker | Printable Pad | Invoice Genius",
     description:
       "Design your company header, choose from 14 printable hand bill & cash memo templates, and print blank A4, A5, or A6 bill books to fill out by hand.",
     breadcrumbs: [
@@ -323,10 +323,28 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
     "@type": "Organization",
     "@id": `${BASE_URL}/#organization`,
     "name": "Invoice Genius",
+    "alternateName": "InvoiceGenius.in",
+    "disambiguatingDescription": "Free web-based GST invoice, hand bill, and UPI QR billing generator for Indian freelancers and small businesses, operated at invoicegenius.in",
     "url": `${BASE_URL}/`,
     "logo": `${BASE_URL}/og-image.png`,
     "sameAs": ["https://github.com/madhurimondal89/invoice-generator"],
   });
+
+  // 1b. WebSite + SearchAction (Homepage)
+  if (cleanPath === "/" || cleanPath === "") {
+    graph.push({
+      "@type": "WebSite",
+      "@id": `${BASE_URL}/#website`,
+      "name": "Invoice Genius",
+      "alternateName": "InvoiceGenius.in",
+      "url": `${BASE_URL}/`,
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": `${BASE_URL}/templates?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    });
+  }
 
   // 2. Breadcrumbs
   if (seo.breadcrumbs && seo.breadcrumbs.length > 1) {
@@ -375,42 +393,50 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is Invoice Genius completely free to use?",
+            "name": "Is Invoice Genius really 100% free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, Invoice Genius is 100% free with no hidden subscriptions, credit card requirements, or watermark branding on generated PDFs.",
+              "text": "Yes, absolutely. There are no trial periods, hidden subscription fees, or limits on the number of invoices you can create. Generated PDF documents are completely clean and free of watermarks or forced platform logos.",
             },
           },
           {
             "@type": "Question",
-            "name": "How does the UPI QR Code payment feature work on invoices?",
+            "name": "How does the UPI QR Code payment feature work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can enter your UPI ID (VPA) in the invoice form. Invoice Genius dynamically generates a scannable UPI QR code on the invoice PDF. Clients can scan it with PhonePe, Google Pay, or Paytm to transfer payments directly to your bank account with 0% transaction fees.",
+              "text": "When creating an invoice, you can simply type in your Virtual Payment Address (e.g., yourname@okhdfcbank or phone@paytm). Our system dynamically encodes this into an NPCI-compliant payment QR code embedded on the bill. Clients can scan it with Google Pay, PhonePe, Paytm, or BHIM to send money directly to your bank account with zero payment gateway processing fees.",
             },
           },
           {
             "@type": "Question",
-            "name": "Can I generate GST-compliant tax invoices?",
+            "name": "Can I create GST-compliant tax invoices with HSN/SAC codes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, Invoice Genius provides dedicated GST tax invoice layouts that support seller/buyer GSTINs, state codes, HSN/SAC codes, and itemized CGST, SGST, and IGST breakdowns.",
+              "text": "Yes. Invoice Genius includes a specialized GST Invoice format that supports supplier GSTIN, recipient GSTIN, state code, place of supply, HSN/SAC classification, and calculates split CGST, SGST, or IGST tax breakdowns automatically.",
             },
           },
           {
             "@type": "Question",
-            "name": "What document formats can I generate with Invoice Genius?",
+            "name": "What other documents besides invoices can I generate?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can create Standard Invoices, GST Tax Invoices, Proforma Invoices, Quotations/Estimates, Payment Receipts, Cash Vouchers, Purchase Orders, and Credit Notes.",
+              "text": "In addition to standard and tax invoices, you can generate Price Quotations / Estimates, Payment Receipts, Cash Vouchers, Purchase Orders (PO), Credit Notes / Memos, and Printable Hand Bills.",
             },
           },
           {
             "@type": "Question",
-            "name": "Do I need to sign up or create an account to download invoices?",
+            "name": "Do I have to register an account to download my bills?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. You can generate and download invoices immediately in guest mode without creating an account. An optional login is available if you want to store and track invoices online.",
+              "text": "No registration is required. You can jump directly into the builder, customize your bill, and click Download PDF or Print. Creating a free account is entirely optional and allows you to save drafts and document history in your personal dashboard.",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "Which currencies and custom branding options are available?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We support Indian Rupee (INR ₹), US Dollar (USD $), Euro (EUR €), British Pound (GBP £), Bangladeshi Taka (BDT ৳), UAE Dirham (AED), and other major currencies. You can also customize the header banner color and footer/accent color using our built-in palette and custom hex color pickers.",
             },
           },
         ],
@@ -457,6 +483,7 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
       "@id": `${seo.canonical}#article`,
       "headline": seo.title.split(" | ")[0],
       "description": seo.description,
+      "image": `${BASE_URL}/og-image.png`,
       "mainEntityOfPage": seo.canonical,
       "author": {
         "@type": "Organization",
@@ -470,7 +497,7 @@ function generateRouteSchema(cleanPath: string, seo: RouteSeoData): string {
         "logo": `${BASE_URL}/og-image.png`,
       },
       "datePublished": "2026-10-01",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-14",
     });
     const guideFaqs = GUIDE_FAQS[cleanPath];
     if (guideFaqs && guideFaqs.length > 0) {

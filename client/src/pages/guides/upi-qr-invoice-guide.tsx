@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { useSEO } from "@/hooks/useSEO";
+import { GuideReferences } from "@/components/guide-references";
 import { QrCode, ArrowRight, CheckCircle2, ShieldCheck, Zap, Smartphone, DollarSign, Calendar, Clock } from "lucide-react";
 
 export default function UpiQrInvoiceGuide() {
@@ -29,7 +30,7 @@ export default function UpiQrInvoiceGuide() {
           <div className="flex items-center gap-4 text-xs text-slate-500 pb-4 border-b border-slate-200">
             <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> 5 min read</span>
             <span>•</span>
-            <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> Updated for 2026</span>
+            <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> By <Link href="/about" className="text-blue-600 hover:underline font-medium">Invoice Genius Editorial Team</Link> · Updated 14 Dec 2026</span>
           </div>
         </header>
 
@@ -132,6 +133,26 @@ export default function UpiQrInvoiceGuide() {
               </Link>
             </div>
           </section>
+
+          <GuideReferences
+            citations={[
+              {
+                label: "UPI Linking Specification & Merchant QR Standards",
+                url: "https://www.npci.org.in/what-we-do/upi/product-overview",
+                source: "National Payments Corporation of India (NPCI)",
+              },
+              {
+                label: "RBI Digital Payment & UPI Transaction Guidelines",
+                url: "https://www.rbi.org.in/",
+                source: "Reserve Bank of India (RBI)",
+              },
+            ]}
+            relatedGuides={[
+              { title: "Indian GST Invoice Rules & Format Guide", href: "/guides/gst-invoice-format" },
+              { title: "Complete Freelance Invoicing Guide", href: "/guides/freelance-invoice-guide" },
+              { title: "Printable Hand Bill & Bill Book Guide", href: "/guides/hand-bill-book-guide" },
+            ]}
+          />
         </article>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { useSEO } from "@/hooks/useSEO";
+import { GuideReferences } from "@/components/guide-references";
 import { FileText, ArrowRight, CheckCircle2, ShieldCheck, Scale, Calendar, Clock } from "lucide-react";
 
 export default function ProformaVsTaxInvoiceGuide() {
@@ -29,7 +30,7 @@ export default function ProformaVsTaxInvoiceGuide() {
           <div className="flex items-center gap-4 text-xs text-slate-500 pb-4 border-b border-slate-200">
             <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> 7 min read</span>
             <span>•</span>
-            <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> Updated for 2026</span>
+            <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> By <Link href="/about" className="text-blue-600 hover:underline font-medium">Invoice Genius Editorial Team</Link> · Updated 14 Dec 2026</span>
           </div>
         </header>
 
@@ -139,6 +140,26 @@ export default function ProformaVsTaxInvoiceGuide() {
               </Link>
             </div>
           </section>
+
+          <GuideReferences
+            citations={[
+              {
+                label: "GST Section 31 — Time Limit for Issuing Tax Invoice",
+                url: "https://cbic-gst.gov.in/",
+                source: "CBIC GST Act & Rules",
+              },
+              {
+                label: "Official GST Taxpayer Portal",
+                url: "https://www.gst.gov.in/",
+                source: "GSTN India",
+              },
+            ]}
+            relatedGuides={[
+              { title: "Indian GST Invoice Rules & Format Guide", href: "/guides/gst-invoice-format" },
+              { title: "Complete Freelance Invoicing Guide", href: "/guides/freelance-invoice-guide" },
+              { title: "How to Add Dynamic UPI QR Codes to Invoices", href: "/guides/upi-qr-code-invoice" },
+            ]}
+          />
         </article>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { useSEO } from "@/hooks/useSEO";
+import { GuideReferences } from "@/components/guide-references";
 import {
   BookOpen,
   ArrowRight,
@@ -43,7 +44,7 @@ export default function HandBillBookGuide() {
           <div className="flex items-center gap-4 text-xs text-slate-500 pb-4 border-b border-slate-200">
             <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> 5 min read</span>
             <span>•</span>
-            <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> Updated for 2026</span>
+            <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> By <Link href="/about" className="text-blue-600 hover:underline font-medium">Invoice Genius Editorial Team</Link> · Updated 14 Dec 2026</span>
           </div>
         </div>
 
@@ -159,6 +160,26 @@ export default function HandBillBookGuide() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
+
+          <GuideReferences
+            citations={[
+              {
+                label: "ISO 216 Paper Sizes (A4, A5, A6 Dimensions)",
+                url: "https://www.iso.org/standard/36631.html",
+                source: "International Organization for Standardization (ISO)",
+              },
+              {
+                label: "GST Cash Memo & Retail Invoice Rules",
+                url: "https://www.gst.gov.in/",
+                source: "Goods and Services Tax Network (GSTN)",
+              },
+            ]}
+            relatedGuides={[
+              { title: "Indian GST Invoice Rules & Format Guide", href: "/guides/gst-invoice-format" },
+              { title: "Proforma Invoice vs Tax Invoice vs Quotation", href: "/guides/proforma-vs-tax-invoice" },
+              { title: "How to Add Dynamic UPI QR Codes to Invoices", href: "/guides/upi-qr-code-invoice" },
+            ]}
+          />
         </article>
       </div>
     </div>

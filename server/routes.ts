@@ -53,6 +53,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       "Allow: /credit-note/new",
       "Allow: /credit-memo/new",
       "Allow: /delivery-note/new",
+      "Allow: /hand-bill/new",
       "Allow: /about",
       "Allow: /contact",
       "Allow: /privacy",
@@ -80,6 +81,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         "Applebot-Extended",
         "cohere-ai",
         "Bytespider",
+        "Meta-ExternalAgent",
+        "Amazonbot",
+        "DuckAssistBot",
+        "MistralAI-User",
       ].flatMap((bot) => [
         `User-agent: ${bot}`,
         "Allow: /",

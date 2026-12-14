@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { useSEO } from "@/hooks/useSEO";
+import { GuideReferences } from "@/components/guide-references";
 import { Layers, ArrowRight, CheckCircle2, ShieldCheck, HelpCircle, FileText, Calendar, Clock } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -30,7 +31,7 @@ export default function GstInvoiceGuide() {
           <div className="flex items-center gap-4 text-xs text-slate-500 pb-4 border-b border-slate-200">
             <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> 6 min read</span>
             <span>•</span>
-            <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> Updated for 2026</span>
+            <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> By <Link href="/about" className="text-blue-600 hover:underline font-medium">Invoice Genius Editorial Team</Link> · Updated 14 Dec 2026</span>
           </div>
         </header>
 
@@ -158,6 +159,26 @@ export default function GstInvoiceGuide() {
               </Link>
             </div>
           </section>
+
+          <GuideReferences
+            citations={[
+              {
+                label: "CGST Rules & Tax Invoice Provisions (Rule 46)",
+                url: "https://cbic-gst.gov.in/",
+                source: "Central Board of Indirect Taxes & Customs (CBIC)",
+              },
+              {
+                label: "GST Portal & HSN/SAC Code Search",
+                url: "https://www.gst.gov.in/",
+                source: "Goods and Services Tax Network (GSTN)",
+              },
+            ]}
+            relatedGuides={[
+              { title: "Proforma Invoice vs Tax Invoice vs Quotation", href: "/guides/proforma-vs-tax-invoice" },
+              { title: "How to Add Dynamic UPI QR Codes to Invoices", href: "/guides/upi-qr-code-invoice" },
+              { title: "Complete Freelance Invoicing Guide", href: "/guides/freelance-invoice-guide" },
+            ]}
+          />
         </article>
       </div>
     </div>
