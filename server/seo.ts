@@ -677,6 +677,14 @@ export function injectSeo(html: string, rawPath: string): { html: string; status
   updated = updated.replace(/<meta\s+name="title"\s+content=".*?"\s*\/?>/i, `<meta name="title" content="${seo.title}" />`);
   updated = updated.replace(/<meta\s+name="description"\s+content=".*?"\s*\/?>/i, `<meta name="description" content="${seo.description}" />`);
   updated = updated.replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i, `<link rel="canonical" href="${seo.canonical}" />`);
+  if (cleanPath === "/" || cleanPath === "") {
+    const hreflangTags = [
+      `  <link rel="alternate" hreflang="en-IN" href="${BASE_URL}/" />`,
+      `  <link rel="alternate" hreflang="en-US" href="https://usainvoice.invoicegenius.in/" />`,
+      `  <link rel="alternate" hreflang="x-default" href="${BASE_URL}/" />`,
+    ].join("\n");
+    updated = updated.replace("</head>", `${hreflangTags}\n  </head>`);
+  }
   updated = updated.replace(/<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i, `<meta property="og:title" content="${seo.title}" />`);
   updated = updated.replace(/<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i, `<meta property="og:description" content="${seo.description}" />`);
   updated = updated.replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i, `<meta property="og:url" content="${seo.canonical}" />`);
