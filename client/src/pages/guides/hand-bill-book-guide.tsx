@@ -50,6 +50,32 @@ export default function HandBillBookGuide() {
 
         {/* Content Body */}
         <article className="prose prose-slate max-w-none text-slate-700 space-y-8 leading-relaxed">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose">
+            <figure className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+              <img
+                src="/images/hand-bill-crimson-wave-sample.svg"
+                alt="Crimson Wave printable hand bill book template with blank item rows for handwriting"
+                width={600}
+                height={420}
+                className="w-full rounded-lg"
+              />
+              <figcaption className="text-center text-xs text-slate-500 mt-2">
+                Crimson Wave Hand Bill Template
+              </figcaption>
+            </figure>
+            <figure className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+              <img
+                src="/images/hand-bill-royal-gold-sample.svg"
+                alt="Royal Gold Emblem printable cash memo bill book template with logo and dotted writing lines"
+                width={600}
+                height={420}
+                className="w-full rounded-lg"
+              />
+              <figcaption className="text-center text-xs text-slate-500 mt-2">
+                Royal Gold Emblem Bill Book Template
+              </figcaption>
+            </figure>
+          </div>
           <p className="text-base sm:text-lg text-slate-800 font-medium">
             Even in a digital world, thousands of retail shops, hardware stores, boutiques, and local
             service providers rely on handwritten paper bills (Cash Memos / Hand Bills) for fast counter

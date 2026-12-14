@@ -1071,6 +1071,42 @@ function renderGuideHtml(cleanPath: string): string | null {
         </article>`;
   }
 
+  if (cleanPath === "/guides/invoice-genius-vs-zoho-vyapar") {
+    return `<article>
+          <p style="color: #4f46e5; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">2026 Software Comparison · Updated 14 Dec 2026</p>
+          <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Invoice Genius vs Zoho Invoice vs Vyapar: Which Free Billing Tool Fits You in 2026?</h1>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Choose Invoice Genius for instant zero-signup free PDF invoices, GST bills with dynamic NPCI UPI QR codes, or printable blank hand bills without watermarks. Choose Zoho Invoice for CRM/timesheets or Vyapar for barcode POS inventory.</p>
+          <p style="margin-top: 1.5rem;"><a href="/invoice/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Open Invoice Builder Free &rarr;</a></p>
+        </article>`;
+  }
+
+  if (cleanPath === "/guides/gst-rate-hsn-code-guide") {
+    return `<article>
+          <p style="color: #4f46e5; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">GST Reference Handbook · Updated 14 Dec 2026</p>
+          <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Indian GST Rate Slabs &amp; Common HSN / SAC Codes Quick Reference (2026)</h1>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Quick lookup table for Indian GST tax slabs (0%, 5%, 12%, 18%, 28%) and common SAC codes (998314 IT consulting, 998361 digital marketing, 998391 design) and HSN codes (8471 laptops, 8517 telecom, 7318 hardware).</p>
+          <p style="margin-top: 1.5rem;"><a href="/tax-invoice/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Create GST Tax Invoice &rarr;</a></p>
+        </article>`;
+  }
+
+  if (cleanPath === "/guides/invoicing-billing-glossary") {
+    return `<article>
+          <p style="color: #059669; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Billing &amp; Tax Dictionary · Updated 14 Dec 2026</p>
+          <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Invoicing, GST &amp; Business Billing Glossary (A–Z)</h1>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Plain-English definitions of essential invoicing and GST terms: GSTIN, HSN, SAC, CGST, SGST, IGST, Input Tax Credit (ITC), LUT, RCM, TDS Section 194J, Proforma Invoice, Credit Note, and Cash Memo.</p>
+          <p style="margin-top: 1.5rem;"><a href="/templates" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Browse All Templates &rarr;</a></p>
+        </article>`;
+  }
+
+  if (cleanPath === "/guides/rent-receipt-cash-voucher-guide") {
+    return `<article>
+          <p style="color: #0284c7; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Receipts &amp; Vouchers · Updated 14 Dec 2026</p>
+          <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Payment Receipt, Rent Receipt &amp; Cash Voucher Format Guide (2026)</h1>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Learn the mandatory fields for Indian HRA rent receipts (including landlord PAN above ₹1,00,000/yr), cash vouchers, and formal payment receipts—plus generate free PDFs online.</p>
+          <p style="margin-top: 1.5rem;"><a href="/receipt/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Create Payment Receipt &rarr;</a></p>
+        </article>`;
+  }
+
   return null;
 }
 

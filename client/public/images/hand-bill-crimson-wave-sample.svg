@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <rect width="600" height="420" rx="12" fill="#fff1f2"/>
+  <rect x="110" y="20" width="380" height="380" rx="8" fill="#ffffff" stroke="#fecdd3" stroke-width="2"/>
+  <path d="M110,20 L490,20 L490,52 Q300,34 110,44 Z" fill="#c80028"/>
+  <text x="300" y="78" text-anchor="middle" fill="#c80028" font-family="Arial,sans-serif" font-size="18" font-weight="bold">SHREE ENTERPRISES</text>
+  <text x="300" y="94" text-anchor="middle" fill="#64748b" font-family="Arial,sans-serif" font-size="10">Wholesale &amp; Retail Suppliers • Mob: +91 98765 43210</text>
+  <rect x="130" y="108" width="340" height="54" rx="6" fill="none" stroke="#f472b6"/>
+  <line x1="330" y1="108" x2="330" y2="162" stroke="#f472b6"/>
+  <line x1="130" y1="126" x2="470" y2="126" stroke="#f472b6"/>
+  <line x1="130" y1="144" x2="470" y2="144" stroke="#f472b6"/>
+  <text x="138" y="121" fill="#334155" font-family="Arial,sans-serif" font-size="10">Name :</text>
+  <text x="400" y="121" text-anchor="middle" fill="#0f172a" font-family="Arial,sans-serif" font-size="10" font-weight="bold">INVOICE</text>
+  <text x="138" y="139" fill="#334155" font-family="Arial,sans-serif" font-size="10">Address :</text>
+  <text x="338" y="139" fill="#334155" font-family="Arial,sans-serif" font-size="10">Invoice No. : HB-001</text>
+  <text x="138" y="157" fill="#334155" font-family="Arial,sans-serif" font-size="10">Phone :</text>
+  <text x="338" y="157" fill="#334155" font-family="Arial,sans-serif" font-size="10">Date :</text>
+  <rect x="130" y="172" width="340" height="170" rx="6" fill="none" stroke="#f472b6"/>
+  <rect x="130" y="172" width="340" height="22" fill="#fdf2f8"/>
+  <text x="142" y="187" fill="#0f172a" font-family="Arial,sans-serif" font-size="9" font-weight="bold">Sl.</text>
+  <text x="210" y="187" fill="#0f172a" font-family="Arial,sans-serif" font-size="9" font-weight="bold">Description (Blank for Handwriting)</text>
+  <text x="368" y="187" fill="#0f172a" font-family="Arial,sans-serif" font-size="9" font-weight="bold">Qty</text>
+  <text x="402" y="187" fill="#0f172a" font-family="Arial,sans-serif" font-size="9" font-weight="bold">Rate</text>
+  <text x="438" y="187" fill="#0f172a" font-family="Arial,sans-serif" font-size="9" font-weight="bold">Amount</text>
+  <line x1="130" y1="316" x2="470" y2="316" stroke="#f472b6"/>
+  <text x="138" y="334" fill="#334155" font-family="Arial,sans-serif" font-size="10">Rupees in words :</text>
+  <text x="410" y="370" fill="#334155" font-family="Arial,sans-serif" font-size="10">Signature</text>
+  <rect x="110" y="390" width="380" height="10" fill="#c80028"/>
+</svg>

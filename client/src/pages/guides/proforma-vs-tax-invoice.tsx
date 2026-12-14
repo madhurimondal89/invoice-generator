@@ -36,6 +36,32 @@ export default function ProformaVsTaxInvoiceGuide() {
 
         {/* Content Body */}
         <article className="prose prose-slate max-w-none text-slate-700 space-y-8 leading-relaxed">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose">
+            <figure className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+              <img
+                src="/images/proforma-invoice-sample.svg"
+                alt="Proforma Invoice template showing preliminary estimate before shipment"
+                width={600}
+                height={420}
+                className="w-full rounded-lg"
+              />
+              <figcaption className="text-center text-xs text-slate-500 mt-2">
+                Proforma Invoice Sample
+              </figcaption>
+            </figure>
+            <figure className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+              <img
+                src="/images/quotation-estimate-sample.svg"
+                alt="Price Quotation and Estimate template for client proposal approval"
+                width={600}
+                height={420}
+                className="w-full rounded-lg"
+              />
+              <figcaption className="text-center text-xs text-slate-500 mt-2">
+                Price Quotation / Estimate Sample
+              </figcaption>
+            </figure>
+          </div>
           <section className="space-y-4">
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
               Many freelancers and business owners confuse <strong>Quotations</strong>, <strong>Proforma Invoices</strong>, and <strong>Tax Invoices</strong>. Issuing the wrong document at the wrong stage can lead to premature tax liabilities or delayed client approvals.

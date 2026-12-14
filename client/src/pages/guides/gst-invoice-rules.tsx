@@ -37,6 +37,18 @@ export default function GstInvoiceGuide() {
 
         {/* Content Body */}
         <article className="prose prose-slate max-w-none text-slate-700 space-y-8 leading-relaxed">
+          <figure className="not-prose bg-white rounded-2xl border border-slate-200 p-3 shadow-sm">
+            <img
+              src="/images/gst-invoice-format-sample.svg"
+              alt="Sample Indian GST Tax Invoice format showing GSTIN, HSN code, CGST, SGST, and dynamic UPI QR code"
+              width={600}
+              height={420}
+              className="w-full max-w-xl mx-auto rounded-lg"
+            />
+            <figcaption className="text-center text-xs text-slate-500 mt-2">
+              Sample Indian GST Tax Invoice layout with 15-digit GSTIN, HSN/SAC, CGST/SGST split, and UPI QR code.
+            </figcaption>
+          </figure>
           <section className="space-y-4">
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
               In India, any registered business under the Goods and Services Tax (GST) regime is legally required to issue a <strong>GST Tax Invoice</strong> whenever supplying taxable goods or services. Issuing non-compliant invoices can result in penalties, audits, and rejection of <em>Input Tax Credit (ITC)</em> for your clients.

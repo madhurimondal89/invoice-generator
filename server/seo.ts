@@ -274,6 +274,50 @@ const routesSeoMap: Record<
     ],
     isArticle: true,
   },
+  "/guides/invoice-genius-vs-zoho-vyapar": {
+    title: "Invoice Genius vs Zoho Invoice vs Vyapar (2026 Comparison) | Invoice Genius",
+    description:
+      "Honest side-by-side comparison of Invoice Genius, Zoho Invoice, and Vyapar for Indian freelancers and small businesses: pricing, UPI QR, guest mode, and hand bills.",
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "Guides", url: `${BASE_URL}/guides` },
+      { name: "Invoice Genius vs Zoho vs Vyapar", url: `${BASE_URL}/guides/invoice-genius-vs-zoho-vyapar` },
+    ],
+    isArticle: true,
+  },
+  "/guides/gst-rate-hsn-code-guide": {
+    title: "GST Rate Chart & Common HSN / SAC Codes (2026 India) | Invoice Genius",
+    description:
+      "Quick reference guide to Indian GST tax slabs (0%, 5%, 12%, 18%, 28%) and common HSN & SAC codes for IT services, freelancing, retail, and construction.",
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "Guides", url: `${BASE_URL}/guides` },
+      { name: "GST Rate & HSN/SAC Guide", url: `${BASE_URL}/guides/gst-rate-hsn-code-guide` },
+    ],
+    isArticle: true,
+  },
+  "/guides/invoicing-billing-glossary": {
+    title: "Invoicing, GST & Billing Glossary (Key Terms Explained) | Invoice Genius",
+    description:
+      "Plain-English glossary of invoicing, GST, UPI QR, proforma, credit note, HSN/SAC, and accounting terms for freelancers and small business owners.",
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "Guides", url: `${BASE_URL}/guides` },
+      { name: "Invoicing & Billing Glossary", url: `${BASE_URL}/guides/invoicing-billing-glossary` },
+    ],
+    isArticle: true,
+  },
+  "/guides/rent-receipt-cash-voucher-guide": {
+    title: "Rent Receipt, Cash Voucher & Payment Receipt Format Guide | Invoice Genius",
+    description:
+      "Learn the mandatory fields for Indian HRA rent receipts, cash vouchers, and formal payment receipts—plus generate free watermark-free PDFs online.",
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "Guides", url: `${BASE_URL}/guides` },
+      { name: "Rent Receipt & Cash Voucher Guide", url: `${BASE_URL}/guides/rent-receipt-cash-voucher-guide` },
+    ],
+    isArticle: true,
+  },
 };
 
 export function getRouteSeo(rawPath: string): RouteSeoData {

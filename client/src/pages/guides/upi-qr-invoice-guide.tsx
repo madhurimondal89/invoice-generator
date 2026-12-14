@@ -36,6 +36,18 @@ export default function UpiQrInvoiceGuide() {
 
         {/* Content Body */}
         <article className="prose prose-slate max-w-none text-slate-700 space-y-8 leading-relaxed">
+          <figure className="not-prose bg-white rounded-2xl border border-slate-200 p-3 shadow-sm">
+            <img
+              src="/images/upi-qr-invoice-sample.svg"
+              alt="Dynamic NPCI UPI QR code on PDF invoice pre-filling exact amount for PhonePe, Google Pay, and Paytm"
+              width={600}
+              height={420}
+              className="w-full max-w-xl mx-auto rounded-lg"
+            />
+            <figcaption className="text-center text-xs text-slate-500 mt-2">
+              Dynamic UPI QR code embeds exact invoice amount and reference for 0% commission settlement.
+            </figcaption>
+          </figure>
           <section className="space-y-4">
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
               For freelancers, consultants, and small agencies in India, chasing late payments is one of the biggest friction points. Traditional bank transfers (NEFT/RTGS/IMPS) require adding beneficiaries and waiting for cool-off periods, while card gateways deduct <strong>2% to 3% transaction fees</strong>.

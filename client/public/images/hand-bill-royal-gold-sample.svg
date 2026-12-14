@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <rect width="600" height="420" rx="12" fill="#fefce8"/>
+  <rect x="110" y="20" width="380" height="380" rx="8" fill="#ffffff" stroke="#fde047" stroke-width="2"/>
+  <path d="M360,20 L490,20 L490,95 Q450,45 360,20 Z" fill="#c59b27"/>
+  <circle cx="155" cy="62" r="24" fill="#ffffff" stroke="#c59b27" stroke-width="2"/>
+  <text x="155" y="66" text-anchor="middle" fill="#c59b27" font-family="Arial,sans-serif" font-size="11" font-weight="bold">LOGO</text>
+  <text x="195" y="55" fill="#b91c1c" font-family="Arial,sans-serif" font-size="17" font-weight="bold">ROYAL GOLD TRADERS</text>
+  <text x="195" y="72" fill="#475569" font-family="Arial,sans-serif" font-size="10">Quality Goods &amp; Services • Free Bill Book Template</text>
+  <text x="135" y="110" fill="#0f172a" font-family="Arial,sans-serif" font-size="10">Invoice No. : 001</text>
+  <text x="300" y="110" text-anchor="middle" fill="#0f172a" font-family="Arial,sans-serif" font-size="12" font-weight="bold">INVOICE</text>
+  <text x="465" y="110" text-anchor="end" fill="#0f172a" font-family="Arial,sans-serif" font-size="10">Date :</text>
+  <line x1="135" y1="130" x2="465" y2="130" stroke="#94a3b8" stroke-dasharray="3,3"/>
+  <line x1="135" y1="150" x2="465" y2="150" stroke="#94a3b8" stroke-dasharray="3,3"/>
+  <rect x="135" y="168" width="330" height="175" fill="none" stroke="#c59b27"/>
+  <line x1="135" y1="190" x2="465" y2="190" stroke="#c59b27"/>
+  <text x="145" y="183" fill="#0f172a" font-family="Arial,sans-serif" font-size="9" font-weight="bold">Sl.No.</text>
+  <text x="215" y="183" fill="#0f172a" font-family="Arial,sans-serif" font-size="9" font-weight="bold">Description</text>
+  <text x="360" y="183" fill="#0f172a" font-family="Arial,sans-serif" font-size="9" font-weight="bold">Qty.</text>
+  <text x="395" y="183" fill="#0f172a" font-family="Arial,sans-serif" font-size="9" font-weight="bold">Rate</text>
+  <text x="432" y="183" fill="#0f172a" font-family="Arial,sans-serif" font-size="9" font-weight="bold">Amount</text>
+  <rect x="110" y="390" width="380" height="10" fill="#c59b27"/>
+</svg>

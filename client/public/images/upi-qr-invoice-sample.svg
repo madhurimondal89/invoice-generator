@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <rect width="600" height="420" rx="12" fill="#eff6ff"/>
+  <rect x="40" y="30" width="520" height="360" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="40" y="30" width="520" height="60" rx="12" fill="#2563eb"/>
+  <text x="65" y="67" fill="#ffffff" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Dynamic NPCI UPI QR Invoice Payment</text>
+  <rect x="70" y="120" width="170" height="170" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="92" y="142" width="42" height="42" fill="#0f172a"/>
+  <rect x="176" y="142" width="42" height="42" fill="#0f172a"/>
+  <rect x="92" y="226" width="42" height="42" fill="#0f172a"/>
+  <rect x="146" y="186" width="24" height="24" fill="#2563eb"/>
+  <rect x="176" y="226" width="20" height="20" fill="#0f172a"/>
+  <rect x="200" y="248" width="18" height="20" fill="#0f172a"/>
+  <text x="270" y="148" fill="#0f172a" font-family="Arial,sans-serif" font-size="16" font-weight="bold">Amount Pre-Filled: ₹14,500.00</text>
+  <text x="270" y="176" fill="#475569" font-family="Arial,sans-serif" font-size="12">Payee VPA: studio@okhdfcbank</text>
+  <text x="270" y="198" fill="#475569" font-family="Arial,sans-serif" font-size="12">Reference: INV-2026-089</text>
+  <rect x="270" y="222" width="250" height="58" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="285" y="246" fill="#065f46" font-family="Arial,sans-serif" font-size="12" font-weight="bold">0% Payment Gateway Commission</text>
+  <text x="285" y="266" fill="#047857" font-family="Arial,sans-serif" font-size="11">Direct bank settlement via PhonePe, GPay, Paytm</text>
+  <text x="70" y="335" fill="#64748b" font-family="Arial,sans-serif" font-size="11">upi://pay?pa=studio@okhdfcbank&amp;am=14500&amp;cu=INR&amp;tn=INV-2026-089</text>
+</svg>

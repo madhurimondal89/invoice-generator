@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <rect width="600" height="420" rx="12" fill="#ecfdf5"/>
+  <rect x="30" y="25" width="540" height="370" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+  <rect x="30" y="25" width="540" height="65" rx="10" fill="#047857"/>
+  <text x="55" y="64" fill="#ffffff" font-family="Arial,sans-serif" font-size="20" font-weight="bold">PRICE QUOTATION / ESTIMATE</text>
+  <text x="435" y="64" fill="#a7f3d0" font-family="Arial,sans-serif" font-size="12">QT-2026-042</text>
+  <text x="55" y="122" fill="#065f46" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Formal Cost Proposal for Client Approval</text>
+  <rect x="55" y="145" width="490" height="120" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="75" y="175" fill="#0f172a" font-family="Arial,sans-serif" font-size="11">• Itemized Scope &amp; Unit Pricing</text>
+  <text x="75" y="200" fill="#0f172a" font-family="Arial,sans-serif" font-size="11">• Quote Validity Period &amp; Delivery Timeline</text>
+  <text x="75" y="225" fill="#0f172a" font-family="Arial,sans-serif" font-size="11">• 1-Click Conversion to Final Tax Invoice</text>
+  <text x="75" y="250" fill="#0f172a" font-family="Arial,sans-serif" font-size="11">• 100% Watermark-Free Vector PDF Export</text>
+</svg>
