@@ -1064,45 +1064,113 @@ function renderGuideHtml(cleanPath: string): string | null {
 
   if (cleanPath === "/guides/hand-bill-book-guide") {
     return `<article>
-          <p style="color: #e11d48; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Retail &amp; Counter Billing Guide</p>
+          <p style="color: #e11d48; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">Retail &amp; Counter Billing Guide</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 14 Dec 2026</p>
           <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">How to Design &amp; Print Blank Hand Bills and Sequential Bill Books</h1>
           <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Design your company header once and print blank hand bills (Cash Memos) in A4, A5 Single, A5 2-Up, 3-Up Strip, or A6 4-Up layouts—complete with optional sequential bill numbers—ready to fill out by hand.</p>
+          <figure style="margin: 1.5rem 0;">
+            <img src="/images/hand-bill-crimson-wave-sample.svg" alt="Crimson Wave printable hand bill book template with blank item rows for handwriting" width="600" height="420" style="max-width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 0.5rem;" />
+          </figure>
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 1.5rem;">Supported Paper Sizes &amp; Serial Numbering</h2>
+          <p style="color: #475569; line-height: 1.7;">Choose from 14 printable templates including Crimson Wave, Royal Gold Emblem, Classic Cash Memo, Warm Cream Ledger, and Monochrome Print-Saver. Enable Auto-Serial Numbering to generate sequential bill books (up to 50 pages) in A4 Full Page, A5 Single, A5 2-Up, 3-Up Strip, or A6 4-Up Pocket Pad formats.</p>
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://www.iso.org/standard/36631.html" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">ISO 216 Paper Sizes</a> &middot; <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">GSTN India</a></p>
           <p style="margin-top: 1.5rem;"><a href="/hand-bill/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Open Hand Bill Maker &rarr;</a></p>
         </article>`;
   }
 
   if (cleanPath === "/guides/invoice-genius-vs-zoho-vyapar") {
     return `<article>
-          <p style="color: #4f46e5; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">2026 Software Comparison · Updated 14 Dec 2026</p>
+          <p style="color: #4f46e5; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">2026 Software Comparison</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 14 Dec 2026</p>
           <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Invoice Genius vs Zoho Invoice vs Vyapar: Which Free Billing Tool Fits You in 2026?</h1>
-          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Choose Invoice Genius for instant zero-signup free PDF invoices, GST bills with dynamic NPCI UPI QR codes, or printable blank hand bills without watermarks. Choose Zoho Invoice for CRM/timesheets or Vyapar for barcode POS inventory.</p>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;"><strong>Quick Answer:</strong> Choose Invoice Genius if you want instant, zero-signup, 100% free PDF invoices, GST tax bills with dynamic NPCI UPI QR codes, or printable blank hand bills without watermarks. Choose Zoho Invoice for full CRM/timesheets, and Vyapar if you need desktop barcode inventory and GSTR filing.</p>
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 1.5rem;">1. Pricing &amp; Guest Access</h2>
+          <p style="color: #475569; line-height: 1.7;">Invoice Genius works 100% free forever in guest mode without creating an account or hitting yearly invoice caps. Zoho Invoice requires account registration and caps free accounts at 500 invoices per year. Vyapar is a paid desktop/mobile subscription for full features.</p>
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 1.5rem;">2. UPI QR Payments &amp; Hand Bill Printing</h2>
+          <p style="color: #475569; line-height: 1.7;">Invoice Genius embeds a dynamic NPCI UPI QR code directly on every PDF so clients pay via Google Pay, PhonePe, or Paytm at 0% gateway fees. It also includes a dedicated 14-template Hand Bill &amp; Bill Book Maker for A4, A5, and A6 counter pads—something neither Zoho Invoice nor Vyapar offers.</p>
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 1.5rem;">3. Multi-Currency &amp; GST Compliance</h2>
+          <p style="color: #475569; line-height: 1.7;">Support for 160+ global currencies (INR, USD, EUR, GBP, BDT, AED) plus full Indian CGST, SGST, IGST, and HSN/SAC fields makes Invoice Genius ideal for both domestic Indian businesses and international freelancers.</p>
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://www.npci.org.in/what-we-do/upi/product-overview" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">NPCI UPI Standards</a> &middot; <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">CBIC GST Rules</a></p>
+          <p style="color: #64748b; font-size: 0.9rem;">Related: <a href="/guides/gst-invoice-format" style="color: #2563eb;">GST Invoice Rules</a> &middot; <a href="/guides/gst-rate-hsn-code-guide" style="color: #2563eb;">HSN/SAC Code Chart</a> &middot; <a href="/guides/hand-bill-book-guide" style="color: #2563eb;">Hand Bill Guide</a></p>
           <p style="margin-top: 1.5rem;"><a href="/invoice/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Open Invoice Builder Free &rarr;</a></p>
         </article>`;
   }
 
   if (cleanPath === "/guides/gst-rate-hsn-code-guide") {
     return `<article>
-          <p style="color: #4f46e5; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">GST Reference Handbook · Updated 14 Dec 2026</p>
+          <p style="color: #4f46e5; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">GST Reference Handbook</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 14 Dec 2026</p>
           <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Indian GST Rate Slabs &amp; Common HSN / SAC Codes Quick Reference (2026)</h1>
-          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Quick lookup table for Indian GST tax slabs (0%, 5%, 12%, 18%, 28%) and common SAC codes (998314 IT consulting, 998361 digital marketing, 998391 design) and HSN codes (8471 laptops, 8517 telecom, 7318 hardware).</p>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">HSN (Harmonized System of Nomenclature) classifies physical goods, while SAC (Services Accounting Code) classifies services under Indian GST. Businesses with turnover up to ₹5 crore must show 4-digit HSN/SAC on B2B invoices; those above ₹5 crore must show 6 digits.</p>
+          <figure style="margin: 1.5rem 0;">
+            <img src="/images/gst-invoice-format-sample.svg" alt="Sample Indian GST Tax Invoice format showing GSTIN, HSN code, CGST, SGST, and dynamic UPI QR code" width="600" height="420" style="max-width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 0.5rem;" />
+          </figure>
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 1.5rem;">Common SAC Codes for Services &amp; Freelancers</h2>
+          <ul style="color: #334155; line-height: 1.75;">
+            <li><strong>998314:</strong> IT Design, Software Development &amp; Consulting — 18% GST</li>
+            <li><strong>998313:</strong> IT Support &amp; Infrastructure Management — 18% GST</li>
+            <li><strong>998361:</strong> Advertising, Digital Marketing &amp; SEO Services — 18% GST</li>
+            <li><strong>998391:</strong> Graphic Design, UI/UX &amp; Creative Design — 18% GST</li>
+            <li><strong>998221:</strong> Accounting, Auditing &amp; Bookkeeping — 18% GST</li>
+            <li><strong>995411:</strong> Construction &amp; Civil Works Contracting — 12% / 18% GST</li>
+          </ul>
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 1.5rem;">Common HSN Codes for Retail &amp; Hardware Goods</h2>
+          <ul style="color: #334155; line-height: 1.75;">
+            <li><strong>8471:</strong> Laptops, Desktops &amp; Computer Hardware — 18% GST</li>
+            <li><strong>8517:</strong> Smartphones &amp; Telecom Equipment — 18% GST</li>
+            <li><strong>6109 / 6205:</strong> Apparel &amp; Readymade Garments — 5% / 12% GST</li>
+            <li><strong>7318:</strong> Hardware: Screws, Bolts, Nuts &amp; Fasteners — 18% GST</li>
+            <li><strong>4901:</strong> Printed Books &amp; Educational Material — 0% (Exempt)</li>
+          </ul>
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://services.gst.gov.in/services/searchhsnsac" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">GSTN HSN/SAC Lookup</a> &middot; <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">CBIC GST Tariffs</a></p>
+          <p style="color: #64748b; font-size: 0.9rem;">Related: <a href="/guides/gst-invoice-format" style="color: #2563eb;">GST Invoice Rules</a> &middot; <a href="/guides/invoicing-billing-glossary" style="color: #2563eb;">Billing Glossary</a></p>
           <p style="margin-top: 1.5rem;"><a href="/tax-invoice/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Create GST Tax Invoice &rarr;</a></p>
         </article>`;
   }
 
   if (cleanPath === "/guides/invoicing-billing-glossary") {
     return `<article>
-          <p style="color: #059669; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Billing &amp; Tax Dictionary · Updated 14 Dec 2026</p>
+          <p style="color: #059669; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">Billing &amp; Tax Dictionary</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 14 Dec 2026</p>
           <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Invoicing, GST &amp; Business Billing Glossary (A–Z)</h1>
-          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Plain-English definitions of essential invoicing and GST terms: GSTIN, HSN, SAC, CGST, SGST, IGST, Input Tax Credit (ITC), LUT, RCM, TDS Section 194J, Proforma Invoice, Credit Note, and Cash Memo.</p>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Plain-English definitions of 24 essential invoicing, GST, UPI QR, and accounting terms used by freelancers, agencies, and Indian businesses.</p>
+          <ul style="color: #334155; line-height: 1.75;">
+            <li><strong>Accounts Payable (AP) / Accounts Receivable (AR):</strong> Money owed to suppliers vs. money owed to your business by customers.</li>
+            <li><strong>Cash Memo / Hand Bill:</strong> A printable counter receipt with pre-printed company header and blank rows for handwriting.</li>
+            <li><strong>CGST &amp; SGST:</strong> Central and State GST split equally on intra-state supplies in India.</li>
+            <li><strong>IGST:</strong> Integrated GST charged on inter-state supplies and imports.</li>
+            <li><strong>Credit Note:</strong> Accounting document issued to reduce or cancel a previously issued invoice.</li>
+            <li><strong>Delivery Challan:</strong> Dispatch document accompanying goods in transit under CGST Rule 55.</li>
+            <li><strong>GSTIN:</strong> 15-digit Goods and Services Tax Identification Number containing state code and PAN.</li>
+            <li><strong>HSN / SAC Code:</strong> Standardized classification codes for goods (HSN) and services (SAC).</li>
+            <li><strong>Input Tax Credit (ITC):</strong> Credit claimed by a GST-registered buyer for tax paid on business purchases.</li>
+            <li><strong>LUT (Letter of Undertaking):</strong> Form GST RFD-11 allowing zero-rated exports without paying IGST upfront.</li>
+            <li><strong>NPCI UPI QR:</strong> Scannable QR code format enabling instant 0%-fee payments via GPay, PhonePe, or Paytm.</li>
+            <li><strong>Proforma Invoice:</strong> Preliminary bill sent before shipment or service delivery with no immediate tax liability.</li>
+            <li><strong>TDS (Section 194J):</strong> Income tax deducted at source (typically 10%) by corporate Indian clients on professional fees.</li>
+          </ul>
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">CBIC CGST Act</a> &middot; <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">Income Tax India</a></p>
           <p style="margin-top: 1.5rem;"><a href="/templates" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Browse All Templates &rarr;</a></p>
         </article>`;
   }
 
   if (cleanPath === "/guides/rent-receipt-cash-voucher-guide") {
     return `<article>
-          <p style="color: #0284c7; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Receipts &amp; Vouchers · Updated 14 Dec 2026</p>
+          <p style="color: #0284c7; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">Receipts &amp; Vouchers</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 14 Dec 2026</p>
           <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Payment Receipt, Rent Receipt &amp; Cash Voucher Format Guide (2026)</h1>
-          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Learn the mandatory fields for Indian HRA rent receipts (including landlord PAN above ₹1,00,000/yr), cash vouchers, and formal payment receipts—plus generate free PDFs online.</p>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">An invoice requests payment before money is received, whereas a receipt or cash voucher is formal proof of payment issued after settlement via cash, UPI, card, or bank transfer.</p>
+          <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 1.5rem;">Mandatory Fields for Indian HRA Rent &amp; Cash Receipts</h2>
+          <ul style="color: #334155; line-height: 1.75;">
+            <li>Unique Receipt Number and exact Date of Payment</li>
+            <li>Payer (Tenant/Customer) and Payee (Landlord/Business) Name &amp; Address</li>
+            <li>Exact Amount Received in figures and in words</li>
+            <li>Payment Mode (UPI, Bank Transfer, Cash, Cheque) and Transaction Reference</li>
+            <li>Landlord PAN (required under Income Tax Section 10(13A) HRA rules when annual rent exceeds ₹1,00,000)</li>
+            <li>Authorized Signature and revenue stamp where applicable for cash receipts above ₹5,000</li>
+          </ul>
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">Income Tax HRA Rules</a> &middot; <a href="https://legislative.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">Indian Stamp Act</a></p>
+          <p style="color: #64748b; font-size: 0.9rem;">Related: <a href="/guides/hand-bill-book-guide" style="color: #2563eb;">Hand Bill Guide</a> &middot; <a href="/guides/upi-qr-code-invoice" style="color: #2563eb;">UPI QR Guide</a></p>
           <p style="margin-top: 1.5rem;"><a href="/receipt/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Create Payment Receipt &rarr;</a></p>
         </article>`;
   }
@@ -1144,6 +1212,31 @@ export function generateSubpageFallback(cleanPath: string, seo: RouteSeoData): s
             <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/freelance-invoice-guide" style="color: #2563eb; text-decoration: none;">Freelance Invoicing Guide &amp; Payment Terms</a></h3>
             <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">Draft enforceable Net-7 and Net-15 payment terms, bill milestone deposits, handle 10% TDS under Section 194J for Indian corporate clients, and invoice international clients in USD, EUR, or GBP.</p>
             <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/templates" style="color: #2563eb;">Freelancer Templates</a></p>
+          </article>
+          <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/hand-bill-book-guide" style="color: #2563eb; text-decoration: none;">Printable Hand Bill &amp; Sequential Bill Book Guide</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">Design your company header once and print blank cash memos in A4, A5 2-Up, 3-Up, or A6 4-Up layouts with optional auto-serial numbering.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/hand-bill/new" style="color: #2563eb;">Hand Bill Maker</a></p>
+          </article>
+          <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/invoice-genius-vs-zoho-vyapar" style="color: #2563eb; text-decoration: none;">Invoice Genius vs Zoho Invoice vs Vyapar (2026)</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">Side-by-side comparison of pricing, guest access, dynamic UPI QR codes, GST compliance, and printable hand bill books.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/invoice/new" style="color: #2563eb;">Free Invoice Builder</a></p>
+          </article>
+          <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/gst-rate-hsn-code-guide" style="color: #2563eb; text-decoration: none;">Indian GST Rate Slabs &amp; HSN / SAC Code Reference</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">Quick lookup table of standard GST slabs (0%, 5%, 12%, 18%, 28%) and common HSN/SAC codes for IT, freelancing, and retail.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/tax-invoice/new" style="color: #2563eb;">GST Tax Invoice Maker</a></p>
+          </article>
+          <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/invoicing-billing-glossary" style="color: #2563eb; text-decoration: none;">Invoicing, GST &amp; Business Billing Glossary (A–Z)</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">Plain-English definitions of GSTIN, HSN, SAC, ITC, LUT, RCM, TDS 194J, Proforma Invoice, Credit Note, and Cash Memo.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/templates" style="color: #2563eb;">Template Gallery</a></p>
+          </article>
+          <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/rent-receipt-cash-voucher-guide" style="color: #2563eb; text-decoration: none;">Payment Receipt, Rent Receipt &amp; Cash Voucher Guide</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">Mandatory fields for HRA rent receipts (with landlord PAN rules), cash vouchers, and formal payment receipts.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/receipt/new" style="color: #2563eb;">Receipt Generator</a></p>
           </article>
         </div>
 

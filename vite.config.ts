@@ -18,6 +18,10 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    modulePreload: {
+      resolveDependencies: (_filename, deps) =>
+        deps.filter((dep) => !dep.includes("pdf-vendor")),
+    },
     rollupOptions: {
       output: {
         manualChunks: {
