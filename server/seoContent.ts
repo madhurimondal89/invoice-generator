@@ -882,8 +882,12 @@ function renderFaqSection(faqs: FaqItem[]): string {
 function renderGuideHtml(cleanPath: string): string | null {
   if (cleanPath === "/guides/gst-invoice-format") {
     return `<article>
-          <p style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Indian GST Compliance Guide</p>
+          <p style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">Indian GST Compliance Guide</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 15 Dec 2026</p>
           <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Indian GST Invoice Rules, Formats &amp; HSN/SAC Guide</h1>
+          <figure style="margin: 1.5rem 0;">
+            <img src="/images/gst-invoice-format-sample.svg" alt="Sample Indian GST Tax Invoice format showing GSTIN, HSN code, CGST, SGST, and dynamic UPI QR code" width="600" height="420" style="max-width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 0.5rem;" />
+          </figure>
           <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Under the Goods and Services Tax (GST) Act in India, every registered taxpayer supplying taxable goods or services must issue a compliant Tax Invoice. Issuing an incomplete invoice can delay client payments and block your buyer from claiming Input Tax Credit (ITC).</p>
 
           <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">1. Mandatory Fields on an Indian GST Tax Invoice</h2>
@@ -940,6 +944,8 @@ function renderGuideHtml(cleanPath: string): string | null {
           <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">5. Time Limit &amp; Number of Copies for GST Invoices</h2>
           <p style="color: #475569; line-height: 1.7;">For supply of goods, issue the tax invoice before or at the time of removal/delivery of goods—prepared in triplicate (Original for Recipient, Duplicate for Transporter, Triplicate for Supplier). For supply of services, issue the invoice within 30 days from the date of supply (45 days for banking and NBFC institutions)—prepared in duplicate (Original for Recipient, Duplicate for Supplier).</p>
 
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">CBIC CGST Rules (Rule 46)</a> &middot; <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">GSTN Portal</a></p>
+          <p style="color: #64748b; font-size: 0.9rem;">Related: <a href="/guides/gst-rate-hsn-code-guide" style="color: #2563eb;">HSN/SAC Code Reference</a> &middot; <a href="/guides/proforma-vs-tax-invoice" style="color: #2563eb;">Proforma vs Tax Invoice</a></p>
           <p style="margin-top: 1.5rem;"><a href="/tax-invoice/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Create a GST Tax Invoice Free &rarr;</a></p>
           ${renderFaqSection(GUIDE_FAQS["/guides/gst-invoice-format"])}
         </article>`;
@@ -947,8 +953,12 @@ function renderGuideHtml(cleanPath: string): string | null {
 
   if (cleanPath === "/guides/upi-qr-code-invoice") {
     return `<article>
-          <p style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Instant Payment Automation</p>
+          <p style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">Instant Payment Automation</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 15 Dec 2026</p>
           <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">How to Add Dynamic UPI QR Codes to PDF Invoices (0% Fees)</h1>
+          <figure style="margin: 1.5rem 0;">
+            <img src="/images/upi-qr-invoice-sample.svg" alt="Dynamic NPCI UPI QR code on PDF invoice pre-filling exact amount for PhonePe, Google Pay, and Paytm" width="600" height="420" style="max-width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 0.5rem;" />
+          </figure>
           <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Waiting weeks for manual NEFT transfers or losing 2%–3% to payment gateway commissions hurts cash flow. Embedding a dynamic NPCI-standard UPI QR code directly inside your PDF invoice lets clients scan and pay from Google Pay, PhonePe, Paytm, or BHIM in under 10 seconds with zero gateway fees.</p>
 
           <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">1. Static vs. Dynamic UPI QR Codes</h2>
@@ -973,14 +983,20 @@ function renderGuideHtml(cleanPath: string): string | null {
 
           <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">5. Why Direct UPI Beats Payment Gateway Links</h2>
           <p style="color: #475569; line-height: 1.7;">Traditional payment gateways charge 2% plus 18% GST on every card or netbanking checkout and hold funds for T+2 days. With a direct UPI QR on your PDF invoice, ₹50,000 billed equals ₹50,000 settled in your bank account within seconds—saving thousands of rupees annually for freelancers, agencies, and local businesses.</p>
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://www.npci.org.in/what-we-do/upi/product-overview" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">NPCI UPI Specifications</a> &middot; <a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">Reserve Bank of India (RBI)</a></p>
+          <p style="color: #64748b; font-size: 0.9rem;">Related: <a href="/guides/gst-invoice-format" style="color: #2563eb;">GST Invoice Rules</a> &middot; <a href="/guides/freelance-invoice-guide" style="color: #2563eb;">Freelance Invoicing Guide</a></p>
           ${renderFaqSection(GUIDE_FAQS["/guides/upi-qr-code-invoice"])}
         </article>`;
   }
 
   if (cleanPath === "/guides/proforma-vs-tax-invoice") {
     return `<article>
-          <p style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Document Classification Guide</p>
+          <p style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">Document Classification Guide</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 15 Dec 2026</p>
           <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Proforma Invoice vs. Tax Invoice vs. Quotation: Key Differences</h1>
+          <figure style="margin: 1.5rem 0;">
+            <img src="/images/proforma-invoice-sample.svg" alt="Proforma Invoice template showing preliminary estimate before shipment" width="600" height="420" style="max-width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 0.5rem;" />
+          </figure>
           <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Sending a Tax Invoice too early creates unwanted GST liabilities before payment arrives, while sending a Quotation when a buyer needs import/advance paperwork slows down onboarding. Understanding the legal and accounting differences protects your cash flow and keeps your books audit-ready.</p>
 
           <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">1. Side-by-Side Comparison Matrix</h2>
@@ -1030,13 +1046,16 @@ function renderGuideHtml(cleanPath: string): string | null {
 
           <h2 style="font-size: 1.45rem; color: #0f172a; margin-top: 2rem;">3. Common Audit Pitfalls to Avoid</h2>
           <p style="color: #475569; line-height: 1.7;">Never label a Proforma Invoice as "Tax Invoice" or include it in GSTR-1 filings—doing so creates immediate tax liability even if the buyer cancels the order. Always keep distinct prefixes (<code>QT-</code>, <code>PI-</code>, <code>INV-</code>) so your accountant and GST auditor can trace every transaction cleanly from proposal to final settlement.</p>
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">CBIC GST Section 31</a> &middot; <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">GSTN Portal</a></p>
+          <p style="color: #64748b; font-size: 0.9rem;">Related: <a href="/guides/gst-invoice-format" style="color: #2563eb;">GST Invoice Rules</a> &middot; <a href="/guides/invoice-genius-vs-zoho-vyapar" style="color: #2563eb;">Software Comparison</a></p>
           ${renderFaqSection(GUIDE_FAQS["/guides/proforma-vs-tax-invoice"])}
         </article>`;
   }
 
   if (cleanPath === "/guides/freelance-invoice-guide") {
     return `<article>
-          <p style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Freelancer Billing Playbook</p>
+          <p style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">Freelancer Billing Playbook</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 15 Dec 2026</p>
           <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Freelance Invoicing Guide: Templates, Payment Terms &amp; Tips</h1>
           <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Clear, professional invoicing is the fastest way for independent developers, designers, writers, marketers, and consultants to get paid on time without awkward follow-ups. Here is everything Indian and global freelancers need on every invoice.</p>
 
@@ -1058,6 +1077,8 @@ function renderGuideHtml(cleanPath: string): string | null {
           <p style="color: #475569; line-height: 1.7;">Never wait until final delivery to send your first invoice on multi-week engagements. Use a 40% upfront deposit (via <a href="/proforma-invoice/new" style="color: #2563eb;">Proforma Invoice</a>), 30% midpoint milestone, and 30% final delivery schedule, and state a clear late-fee or pause-work clause in your invoice Terms section.</p>
 
           <p style="margin-top: 1.5rem;"><a href="/invoice/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Generate Your Freelance Invoice Free &rarr;</a></p>
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">Income Tax TDS Section 194J</a> &middot; <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">GSTN Export under LUT</a></p>
+          <p style="color: #64748b; font-size: 0.9rem;">Related: <a href="/guides/upi-qr-code-invoice" style="color: #2563eb;">UPI QR Guide</a> &middot; <a href="/guides/gst-rate-hsn-code-guide" style="color: #2563eb;">SAC Codes for Freelancers</a></p>
           ${renderFaqSection(GUIDE_FAQS["/guides/freelance-invoice-guide"])}
         </article>`;
   }
@@ -1175,6 +1196,47 @@ function renderGuideHtml(cleanPath: string): string | null {
         </article>`;
   }
 
+  if (cleanPath === "/guides/export-invoice-lut-guide") {
+    return `<article>
+          <p style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">International Export Billing</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 15 Dec 2026</p>
+          <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Export of Services Invoice under LUT (0% IGST Guide for India)</h1>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Under Section 16 of the IGST Act, exporting software, design, or consulting services from India to overseas clients is a Zero-Rated Supply. By filing Form GST RFD-11 (LUT) on the GST portal once per financial year, you can invoice foreign clients in USD, EUR, or GBP at 0% IGST.</p>
+          <ul style="color: #334155; line-height: 1.75;">
+            <li>Declaration: SUPPLY MEANT FOR EXPORT UNDER BOND OR LETTER OF UNDERTAKING WITHOUT PAYMENT OF INTEGRATED TAX (plus LUT ARN)</li>
+            <li>Supplier 15-digit GSTIN, Foreign Client Address, Country, and Place of Supply Outside India (Code 96)</li>
+            <li>SAC Code (e.g., 998314), Foreign Currency amount, and SWIFT/IBAN/Wise details</li>
+          </ul>
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">GSTN Form RFD-11</a> &middot; <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">CBIC IGST Section 16</a></p>
+          <p style="color: #64748b; font-size: 0.9rem;">Related: <a href="/guides/freelance-invoice-guide" style="color: #2563eb;">Freelance Invoicing Guide</a> &middot; <a href="/guides/gst-invoice-format" style="color: #2563eb;">GST Invoice Rules</a></p>
+          <p style="margin-top: 1.5rem;"><a href="/invoice/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Create Export Invoice Free &rarr;</a></p>
+        </article>`;
+  }
+
+  if (cleanPath === "/guides/delivery-challan-vs-tax-invoice") {
+    return `<article>
+          <p style="color: #d97706; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">Logistics &amp; Dispatch Compliance</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 15 Dec 2026</p>
+          <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Delivery Challan vs Tax Invoice: When to Issue Each Under CGST Rule 55</h1>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">Issue a GST Tax Invoice when selling goods outright. Issue a Delivery Challan under CGST Rule 55 when transporting goods without an immediate sale—such as job work, branch stock transfers under the same PAN, or goods sent on approval.</p>
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">CBIC CGST Rule 55</a> &middot; <a href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">E-Way Bill Portal</a></p>
+          <p style="color: #64748b; font-size: 0.9rem;">Related: <a href="/guides/gst-invoice-format" style="color: #2563eb;">GST Invoice Rules</a> &middot; <a href="/guides/purchase-order-vs-invoice" style="color: #2563eb;">PO vs Invoice</a></p>
+          <p style="margin-top: 1.5rem;"><a href="/delivery-note/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Create Delivery Note Free &rarr;</a></p>
+        </article>`;
+  }
+
+  if (cleanPath === "/guides/purchase-order-vs-invoice") {
+    return `<article>
+          <p style="color: #0f766e; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem;">B2B Procurement Workflow</p>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 1rem;">By <a href="/about" style="color: #2563eb;">Invoice Genius Editorial Team</a> &middot; Updated 15 Dec 2026</p>
+          <h1 style="font-size: 2.15rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Purchase Order (PO) vs Invoice: How B2B Procurement &amp; 3-Way Matching Work</h1>
+          <p style="font-size: 1.05rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">A Purchase Order (PO) is issued by the buyer before delivery to authorize an order at agreed prices. An Invoice is issued by the seller upon or after delivery to request payment and record tax.</p>
+          <p style="color: #64748b; font-size: 0.9rem; margin-top: 1.5rem;">References: <a href="https://legislative.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">Indian Contract Act</a> &middot; <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb;">GSTN Portal</a></p>
+          <p style="color: #64748b; font-size: 0.9rem;">Related: <a href="/guides/delivery-challan-vs-tax-invoice" style="color: #2563eb;">Delivery Challan vs Tax Invoice</a> &middot; <a href="/guides/proforma-vs-tax-invoice" style="color: #2563eb;">Proforma vs Tax Invoice</a></p>
+          <p style="margin-top: 1.5rem;"><a href="/purchase-order/new" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Create Purchase Order Free &rarr;</a></p>
+        </article>`;
+  }
+
   return null;
 }
 
@@ -1237,6 +1299,21 @@ export function generateSubpageFallback(cleanPath: string, seo: RouteSeoData): s
             <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/rent-receipt-cash-voucher-guide" style="color: #2563eb; text-decoration: none;">Payment Receipt, Rent Receipt &amp; Cash Voucher Guide</a></h3>
             <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">Mandatory fields for HRA rent receipts (with landlord PAN rules), cash vouchers, and formal payment receipts.</p>
             <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/receipt/new" style="color: #2563eb;">Receipt Generator</a></p>
+          </article>
+          <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/export-invoice-lut-guide" style="color: #2563eb; text-decoration: none;">Export of Services Invoice under LUT (0% IGST)</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">How Indian freelancers and agencies invoice US, UK, and EU clients at 0% GST with Form GST RFD-11 (LUT) and FIRC.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/invoice/new" style="color: #2563eb;">Export Invoice Builder</a></p>
+          </article>
+          <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/delivery-challan-vs-tax-invoice" style="color: #2563eb; text-decoration: none;">Delivery Challan vs Tax Invoice (CGST Rule 55)</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">When to issue a Delivery Challan instead of a Tax Invoice for job work, branch transfers, and goods on approval.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/delivery-note/new" style="color: #2563eb;">Delivery Note Maker</a></p>
+          </article>
+          <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1.25rem; background: #f8fafc;">
+            <h3 style="margin-top: 0; font-size: 1.15rem;"><a href="/guides/purchase-order-vs-invoice" style="color: #2563eb; text-decoration: none;">Purchase Order (PO) vs Commercial Invoice</a></h3>
+            <p style="color: #475569; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.6;">How buyer-issued Purchase Orders and seller-issued Invoices work together in B2B procurement.</p>
+            <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Recommended tool: <a href="/purchase-order/new" style="color: #2563eb;">Purchase Order Maker</a></p>
           </article>
         </div>
 

@@ -30,6 +30,9 @@ const InvoiceGeniusVsZohoVyapar = lazy(() => import("@/pages/guides/invoice-geni
 const GstRateHsnCodeGuide = lazy(() => import("@/pages/guides/gst-rate-hsn-code-guide"));
 const InvoicingBillingGlossary = lazy(() => import("@/pages/guides/invoicing-billing-glossary"));
 const RentReceiptCashVoucherGuide = lazy(() => import("@/pages/guides/rent-receipt-cash-voucher-guide"));
+const ExportInvoiceLutGuide = lazy(() => import("@/pages/guides/export-invoice-lut-guide"));
+const DeliveryChallanVsTaxInvoice = lazy(() => import("@/pages/guides/delivery-challan-vs-tax-invoice"));
+const PurchaseOrderVsInvoice = lazy(() => import("@/pages/guides/purchase-order-vs-invoice"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 import Navigation from "@/components/navigation";
@@ -124,6 +127,9 @@ function Router() {
             <Route path="/guides/gst-rate-hsn-code-guide" component={GstRateHsnCodeGuide} />
             <Route path="/guides/invoicing-billing-glossary" component={InvoicingBillingGlossary} />
             <Route path="/guides/rent-receipt-cash-voucher-guide" component={RentReceiptCashVoucherGuide} />
+            <Route path="/guides/export-invoice-lut-guide" component={ExportInvoiceLutGuide} />
+            <Route path="/guides/delivery-challan-vs-tax-invoice" component={DeliveryChallanVsTaxInvoice} />
+            <Route path="/guides/purchase-order-vs-invoice" component={PurchaseOrderVsInvoice} />
 
             <Route component={NotFound} />
           </Switch>

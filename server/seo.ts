@@ -318,6 +318,39 @@ const routesSeoMap: Record<
     ],
     isArticle: true,
   },
+  "/guides/export-invoice-lut-guide": {
+    title: "Export of Services Invoice under LUT (0% IGST India) | Invoice Genius",
+    description:
+      "How Indian freelancers, SaaS founders, and agencies bill US, UK, and EU clients at 0% GST using Form GST RFD-11 (LUT), FIRC, and multi-currency PDFs.",
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "Guides", url: `${BASE_URL}/guides` },
+      { name: "Export Invoice under LUT", url: `${BASE_URL}/guides/export-invoice-lut-guide` },
+    ],
+    isArticle: true,
+  },
+  "/guides/delivery-challan-vs-tax-invoice": {
+    title: "Delivery Challan vs Tax Invoice (CGST Rule 55 Guide) | Invoice Genius",
+    description:
+      "When to issue a Delivery Challan instead of a GST Tax Invoice under CGST Rule 55—job work, branch stock transfers, and goods on approval.",
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "Guides", url: `${BASE_URL}/guides` },
+      { name: "Delivery Challan vs Tax Invoice", url: `${BASE_URL}/guides/delivery-challan-vs-tax-invoice` },
+    ],
+    isArticle: true,
+  },
+  "/guides/purchase-order-vs-invoice": {
+    title: "Purchase Order (PO) vs Invoice: Complete B2B Guide | Invoice Genius",
+    description:
+      "Understand the difference between a Purchase Order (issued by the buyer) and a Commercial Invoice (issued by the seller), plus how 3-way matching works.",
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "Guides", url: `${BASE_URL}/guides` },
+      { name: "Purchase Order vs Invoice", url: `${BASE_URL}/guides/purchase-order-vs-invoice` },
+    ],
+    isArticle: true,
+  },
 };
 
 export function getRouteSeo(rawPath: string): RouteSeoData {

@@ -137,7 +137,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       { path: "/guides/invoice-genius-vs-zoho-vyapar", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-14" },
       { path: "/guides/gst-rate-hsn-code-guide", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-14" },
       { path: "/guides/invoicing-billing-glossary", priority: "0.8", changefreq: "monthly", lastmod: "2026-12-14" },
-      { path: "/guides/rent-receipt-cash-voucher-guide", priority: "0.8", changefreq: "weekly", lastmod: "2026-12-14" }
+      { path: "/guides/rent-receipt-cash-voucher-guide", priority: "0.8", changefreq: "weekly", lastmod: "2026-12-14" },
+      { path: "/guides/export-invoice-lut-guide", priority: "0.8", changefreq: "weekly", lastmod: "2026-12-15" },
+      { path: "/guides/delivery-challan-vs-tax-invoice", priority: "0.8", changefreq: "weekly", lastmod: "2026-12-15" },
+      { path: "/guides/purchase-order-vs-invoice", priority: "0.8", changefreq: "weekly", lastmod: "2026-12-15" }
     ];
 
     const xml = [

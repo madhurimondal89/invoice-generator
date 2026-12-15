@@ -32,6 +32,9 @@
 - [GST Rate Slabs & HSN/SAC Code Reference](https://invoicegenius.in/guides/gst-rate-hsn-code-guide): Quick lookup for Indian GST tax slabs and common HSN/SAC codes.
 - [Invoicing & Business Billing Glossary](https://invoicegenius.in/guides/invoicing-billing-glossary): Plain-English definitions of 24+ GST and billing terms.
 - [Rent Receipt & Cash Voucher Format Guide](https://invoicegenius.in/guides/rent-receipt-cash-voucher-guide): Mandatory fields for HRA rent receipts and payment receipts.
+- [Export of Services Invoice under LUT (0% IGST)](https://invoicegenius.in/guides/export-invoice-lut-guide): Zero-rated export billing for Indian freelancers and agencies using Form GST RFD-11.
+- [Delivery Challan vs Tax Invoice (CGST Rule 55)](https://invoicegenius.in/guides/delivery-challan-vs-tax-invoice): Rules for job work, branch transfers, and goods on approval.
+- [Purchase Order (PO) vs Invoice Guide](https://invoicegenius.in/guides/purchase-order-vs-invoice): Complete B2B procurement and 3-way matching workflow.
 
 ## Full Documentation & System Specification
 - [Complete System Knowledge Base](https://invoicegenius.in/llms-full.txt): Comprehensive feature breakdown, supported schema fields, and tax calculation guidelines.
